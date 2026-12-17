@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#142f29">
+<meta name="theme-color" content="#132e27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ADM Tucuvori | Roda de Cura</title>
@@ -12,21 +12,41 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#173b32;--green-dark:#122c26;--green2:#245346;--green3:#34715c;--gold:#c5a460;
-  --ink:#1b2622;--muted:#687770;--bg:#f2f5f2;--surface:#fff;
-  --line:#e1e8e2;--soft:#edf3ef;--red:#b3413a;--redbg:#fff0ee;
-  --shadow:0 4px 16px rgba(20,47,41,.06);
-  --radius:16px;
+  --green:#16382f;
+  --green-dark:#102922;
+  --green2:#214f42;
+  --green3:#2f6958;
+  --gold:#b89756;
+  --gold-soft:#f5efe2;
+  --gold-line:#e4d5b4;
+  --gold-ink:#6a5320;
+  --ink:#1b2622;
+  --muted:#64736b;
+  --bg:#eef2ef;
+  --surface:#ffffff;
+  --line:#dde5df;
+  --soft:#f2f6f4;
+  --red:#9e3a33;
+  --redbg:#fdf1f0;
+  --red-line:#f0d2cf;
+  --shadow:0 2px 10px rgba(16,41,34,.045);
+  --radius:14px;
   --safe-top:env(safe-area-inset-top,0px);
   --safe-bottom:env(safe-area-inset-bottom,0px);
-  --nav-h:68px;
+  --nav-h:64px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+html,body{
+  margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;
+  background:var(--bg);color:var(--ink);
+  font:400 14.5px/1.45 "DM Sans",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
 
-/* Container estilo App Mobile centralizado caso abra no PC */
+/* Container Mobile */
 .app-shell{
   width:100%;
   max-width:540px;
@@ -34,247 +54,331 @@ button{cursor:pointer}
   margin:0 auto;
   background:var(--bg);
   position:relative;
-  padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 24px);
-  box-shadow:0 0 40px rgba(0,0,0,.06);
+  padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 28px);
+  box-shadow:0 0 32px rgba(16,41,34,.06);
 }
 
-/* Header compacto */
+/* Header Institucional */
 .topbar{
-  background:linear-gradient(135deg,var(--green-dark),var(--green) 60%,#285b49);
+  background:linear-gradient(135deg,var(--green-dark),var(--green) 70%,#1f493d);
   color:#fff;
-  padding:calc(16px + var(--safe-top)) 16px 16px;
-  border-bottom:3px solid var(--gold);
+  padding:calc(15px + var(--safe-top)) 16px 15px;
+  border-bottom:2px solid var(--gold);
   position:sticky;
   top:0;
   z-index:30;
 }
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:10px;letter-spacing:.2em;font-weight:800;color:#e4ce97;text-transform:uppercase}
-.topbar h1{font:800 19px Manrope;margin:2px 0 0;line-height:1.15}
+.top-titles{min-width:0}
+.brand{
+  font-size:10px;letter-spacing:.22em;font-weight:700;
+  color:#dfc896;text-transform:uppercase;line-height:1.2;
+}
+.topbar h1{
+  font:700 18px/1.2 "Manrope",sans-serif;
+  margin:3px 0 0;letter-spacing:-.01em;
+}
 .connection{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:11px;font-weight:600;color:#e8f2ec;
-  background:#ffffff1a;padding:6px 10px;border-radius:99px;
+  font-size:11px;font-weight:600;color:#e5efe9;
+  background:#ffffff14;border:1px solid #ffffff24;
+  padding:5px 10px;border-radius:99px;
   white-space:nowrap;flex-shrink:0;
 }
-.dot{width:8px;height:8px;border-radius:50%;background:#e0b95d}
-.dot.online{background:#63c58c;box-shadow:0 0 0 3px #63c58c33}
-.dot.error{background:#ef8077}
+.dot{width:7px;height:7px;border-radius:50%;background:#deb862;flex-shrink:0}
+.dot.online{background:#59be83}
+.dot.error{background:#e57b72}
 
-/* Barra da edição em foco */
+/* Barra da Edição em Foco */
 .focus-bar{
-  background:#fff;
-  padding:12px 16px;
+  background:var(--surface);
+  padding:12px 16px 14px;
   border-bottom:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+  display:flex;flex-direction:column;gap:10px;
 }
-.focus-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px}
+.focus-label{
+  display:block;font-size:10.5px;font-weight:700;
+  letter-spacing:.08em;color:var(--muted);text-transform:uppercase;
+  margin-bottom:5px;
+}
 .focus-bar select{
-  width:100%;height:46px;padding:0 12px;border-radius:12px;
-  border:1.5px solid #d4dfd7;background:#f9fbf9;color:var(--ink);
+  width:100%;height:44px;padding:0 12px;border-radius:10px;
+  border:1px solid #cdd8d0;background:#fafcfb;color:var(--ink);
   font-size:15px;font-weight:600;
 }
 .focus-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-/* Conteúdo principal */
+/* Conteúdo */
 .content{padding:14px 14px 0}
 .panel[hidden]{display:none!important}
 
 /* KPIs 2x2 */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .kpi{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:14px;box-shadow:var(--shadow);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:space-between;
 }
-.kpi span{display:block;color:var(--muted);font-size:11px;font-weight:600;line-height:1.25}
-.kpi strong{display:block;color:var(--green);font:800 26px Manrope;margin:6px 0 2px;line-height:1}
-.kpi small{color:var(--muted);font-size:10.5px}
+.kpi-title{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.kpi-value{
+  font:800 25px/1.1 "Manrope",sans-serif;color:var(--green);
+  margin:7px 0 3px;letter-spacing:-.02em;
+}
+.kpi-sub{font-size:11px;color:var(--muted);line-height:1.2}
 
 /* Cards */
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
 }
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
-.card h2{font:800 17px Manrope;color:var(--green);margin:0;line-height:1.2}
-.sub{color:var(--muted);font-size:12.5px;margin:3px 0 0;line-height:1.35}
-
-/* Botões Touch-Friendly */
-.btn{
-  border:1px solid transparent;border-radius:12px;
-  min-height:44px;padding:10px 14px;
-  background:var(--green);color:#fff;font-weight:700;font-size:13.5px;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  width:100%;transition:transform .08s ease,opacity .15s;
+.card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:12px;margin-bottom:14px;
 }
-.btn:active{transform:scale(.98)}
+.card-head-text{min-width:0;flex:1}
+.card h2{
+  font:700 16px/1.25 "Manrope",sans-serif;color:var(--green);
+  margin:0;letter-spacing:-.01em;
+}
+.sub{color:var(--muted);font-size:12px;margin:3px 0 0;line-height:1.35}
+
+/* Botões */
+.btn{
+  border:1px solid transparent;border-radius:10px;
+  min-height:42px;padding:9px 14px;
+  background:var(--green);color:#fff;font-weight:600;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;transition:background-color .15s ease,border-color .15s ease;
+  letter-spacing:.01em;
+}
+.btn:hover{background:var(--green2)}
 .btn.auto{width:auto}
-.btn.light{background:var(--soft);border-color:#d6e3da;color:var(--green)}
-.btn.gold{background:#f7f1e3;border-color:#e8dcb8;color:#6f5823}
-.btn.danger{background:var(--redbg);border-color:#f0d4d0;color:var(--red)}
-.btn.ghost{background:#fff;border-color:var(--line);color:var(--muted)}
-.btn.small{min-height:38px;padding:7px 12px;font-size:12.5px;border-radius:10px}
+.btn.light{background:var(--soft);border-color:#d5e0d8;color:var(--green)}
+.btn.light:hover{background:#e5ede8}
+.btn.gold{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-ink)}
+.btn.gold:hover{background:#ede3ce}
+.btn.danger{background:var(--redbg);border-color:var(--red-line);color:var(--red)}
+.btn.danger:hover{background:#fae4e2}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{background:var(--soft);color:var(--ink)}
+.btn.small{min-height:36px;padding:6px 11px;font-size:12px;border-radius:9px}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .btn-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 
-/* Inputs Mobile (16px evita zoom no iPhone) */
+/* Campos de Formulário (16px evita zoom automático no iOS) */
 input,select,textarea{
-  width:100%;min-height:46px;padding:11px 13px;
-  border:1.5px solid #d5e0d8;border-radius:12px;
-  background:#fff;color:var(--ink);font-size:16px;
-  transition:border-color .2s,box-shadow .2s;
+  width:100%;min-height:44px;padding:10px 12px;
+  border:1px solid #cfd9d2;border-radius:10px;
+  background:var(--surface);color:var(--ink);font-size:16px;
+  transition:border-color .15s ease,box-shadow .15s ease;
 }
-input:focus,select:focus,textarea:focus{outline:none;border-color:#34715c;box-shadow:0 0 0 3px #34715c1a}
-textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--green3);box-shadow:0 0 0 3px #2f69581a;
+}
+textarea{min-height:92px;resize:vertical}
 
 .filter-stack{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 
-/* Progresso */
-.progress{height:10px;border-radius:99px;background:#e6ece7;overflow:hidden;margin:12px 0 8px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,#34715c,#c5a460);border-radius:99px;transition:width .35s ease}
-.summary-meta{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#3e4f46}
-.summary-split{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--green)}
+/* Barra de Progresso */
+.progress{
+  height:7px;border-radius:99px;background:#e5ece7;overflow:hidden;
+  margin:10px 0 4px;
+}
+.progress i{
+  display:block;height:100%;
+  background:linear-gradient(90deg,var(--green3),var(--gold));
+  border-radius:99px;transition:width .3s ease;
+}
+.summary-meta{
+  display:flex;flex-direction:column;gap:4px;
+  font-size:13px;color:#394a41;
+}
+.summary-split{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;font-weight:600;color:var(--muted);
+}
 
-/* Badges */
+/* Badges de Status */
 .badge{
-  display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;
-  font-size:11px;font-weight:700;background:#eef3ef;color:#3d5749;white-space:nowrap;
+  display:inline-flex;align-items:center;
+  padding:4px 9px;border-radius:6px;
+  font-size:10.5px;font-weight:700;letter-spacing:.03em;
+  text-transform:uppercase;background:var(--soft);color:#425b4e;
+  white-space:nowrap;flex-shrink:0;border:1px solid var(--line);
 }
-.badge.open{background:#e4f5e9;color:#1d5e3d}
-.badge.closed,.badge.cancelled{background:#ffeae8;color:#a83b34}
-.badge.pending{background:#fcf3df;color:#7d6224}
+.badge.open{background:#e7f4eb;color:#1b5c3b;border-color:#c6e3cf}
+.badge.closed,.badge.cancelled{background:var(--redbg);color:var(--red);border-color:var(--red-line)}
+.badge.pending{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold-line)}
 
-/* Lista de Cards (substitui tabelas no mobile!) */
-.list-stack{display:flex;flex-direction:column;gap:10px}
+/* Cards de Lista */
+.list-stack{display:flex;flex-direction:column;gap:9px}
 .item-card{
-  background:#fff;border:1px solid var(--line);border-radius:14px;
-  padding:14px;box-shadow:0 2px 8px rgba(20,47,41,.035);
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;
 }
-.item-card.selected{border:2px solid var(--green3);background:#f6faf7}
-.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.item-name{font:700 15.5px Manrope;color:#1e332a;line-height:1.25}
-.item-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;padding:10px 0;border-top:1px solid #edf1ee;border-bottom:1px solid #edf1ee}
-.meta-box small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
-.meta-box span{display:block;font-size:13px;font-weight:600;color:#2c3f36;margin-top:1px;word-break:break-word}
+.item-card.selected{
+  border-left:4px solid var(--green3);border-color:#b7cfc2;background:#f7fbf8;
+}
+.item-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:10px;
+}
+.item-name{
+  font:700 14.5px/1.3 "Manrope",sans-serif;color:var(--ink);
+  word-break:break-word;
+}
+.item-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+.item-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;
+  margin:10px 0;padding:10px 0;
+  border-top:1px solid #edf2ee;border-bottom:1px solid #edf2ee;
+}
+.meta-box small{
+  display:block;font-size:10px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.meta-box span{
+  display:block;font-size:12.5px;font-weight:600;color:#273a31;
+  margin-top:1px;word-break:break-word;
+}
 .item-actions{display:flex;gap:8px;margin-top:10px}
 
-/* Checklist Card (1 toque) */
+/* Checklist de Presença */
 .check-card{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:#fff;border:1.5px solid var(--line);border-radius:14px;
-  padding:14px;cursor:pointer;user-select:none;transition:all .15s ease;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;cursor:pointer;user-select:none;
+  transition:border-color .15s ease,background-color .15s ease;
 }
 .check-card.is-present{
-  border-color:#2c7a52;background:#f0faf4;
+  border-color:#8ec2a5;background:#f2faf5;
 }
 .check-info{flex:1;min-width:0}
-.check-info strong{display:block;font:700 15px Manrope;color:#1e332a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.check-info small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.check-toggle{
-  display:flex;align-items:center;gap:8px;flex-shrink:0;
-  font-size:12px;font-weight:800;color:var(--muted);
+.check-info strong{
+  display:block;font:700 14.5px/1.25 "Manrope",sans-serif;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.check-card.is-present .check-toggle{color:#1d6b43}
+.check-info small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.check-toggle{
+  display:flex;align-items:center;gap:9px;flex-shrink:0;
+  font-size:11.5px;font-weight:700;color:var(--muted);
+}
+.check-card.is-present .check-toggle{color:#1b5c3b}
 .check-toggle input{
-  width:24px;height:24px;min-height:24px;margin:0;accent-color:#1d6b43;cursor:pointer;
+  width:21px;height:21px;min-height:21px;margin:0;
+  accent-color:var(--green2);cursor:pointer;
 }
 
 /* Formulários */
-.form-stack{display:flex;flex-direction:column;gap:13px}
-.field label{display:block;font-size:12.5px;font-weight:700;color:#354a3f;margin-bottom:5px}
+.form-stack{display:flex;flex-direction:column;gap:12px}
+.field label{
+  display:block;font-size:12px;font-weight:700;color:#35493e;
+  margin-bottom:5px;
+}
 .field-check{
-  display:flex;align-items:flex-start;gap:12px;background:#f5f8f6;
-  border:1px solid var(--line);border-radius:12px;padding:13px;
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:12px;
 }
-.field-check input{width:22px;height:22px;min-height:22px;margin:2px 0 0;flex-shrink:0;accent-color:var(--green)}
-.field-check span{font-size:13.5px;font-weight:700;color:var(--green);line-height:1.3}
-.form-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.field-check input{
+  width:20px;height:20px;min-height:20px;margin:1px 0 0;
+  flex-shrink:0;accent-color:var(--green);
+}
+.field-check-title{display:block;font-size:13px;font-weight:700;color:var(--green);line-height:1.3}
+.form-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 
-/* Avisos */
+/* Avisos e Estados Vazios */
 .notice{
-  padding:12px 13px;border-radius:12px;background:#f9f4e7;border:1px solid #eadcb8;
-  color:#6c5829;font-size:12.5px;line-height:1.4;margin-bottom:14px;
+  padding:11px 13px;border-radius:10px;
+  background:var(--gold-soft);border:1px solid var(--gold-line);
+  color:var(--gold-ink);font-size:12px;line-height:1.4;margin-bottom:13px;
 }
-.alert{padding:12px 14px;border-radius:12px;margin:0 0 14px;font-size:13px;font-weight:600}
-.alert.error{background:var(--redbg);color:var(--red);border:1px solid #f0d4d0}
-.alert.ok{background:#e7f6ec;color:#1d5e3d;border:1px solid #c9e6d3}
+.alert{padding:11px 13px;border-radius:10px;margin:0 0 13px;font-size:12.5px;font-weight:600}
+.alert.error{background:var(--redbg);color:var(--red);border:1px solid var(--red-line)}
+.alert.ok{background:#e7f4eb;color:#1b5c3b;border:1px solid #c6e3cf}
 .alert[hidden]{display:none}
-.empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:13.5px;background:#f8faf8;border-radius:12px;border:1px dashed #d3ded6}
+.empty{
+  padding:24px 14px;text-align:center;color:var(--muted);font-size:13px;
+  background:#f8faf9;border-radius:10px;border:1px dashed #d2ddd5;
+}
 
-/* Bottom Navigation Bar (Estilo App) */
+/* Barra Inferior (Bottom Nav) */
 .bottom-nav{
   position:fixed;left:50%;transform:translateX(-50%);bottom:0;
   width:100%;max-width:540px;
   height:calc(var(--nav-h) + var(--safe-bottom));
   padding-bottom:var(--safe-bottom);
-  background:#fffffffa;
-  backdrop-filter:blur(12px);
+  background:var(--surface);
   border-top:1px solid var(--line);
   display:grid;grid-template-columns:repeat(6,1fr);
   z-index:40;
-  box-shadow:0 -4px 20px rgba(0,0,0,.05);
 }
 .nav-btn{
   border:0;background:transparent;color:var(--muted);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:3px;padding:6px 2px;position:relative;
-  font-size:10px;font-weight:700;letter-spacing:-.01em;
+  font-size:10px;font-weight:600;letter-spacing:.01em;
+  transition:color .15s ease;
 }
-.nav-btn .ico{font-size:19px;line-height:1;transition:transform .15s}
-.nav-btn.active{color:var(--green)}
-.nav-btn.active .ico{transform:translateY(-2px)}
+.nav-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn.active{color:var(--green);font-weight:700}
 .nav-btn.active::before{
-  content:"";position:absolute;top:0;left:22%;right:22%;height:3px;
-  background:var(--gold);border-radius:0 0 4px 4px;
+  content:"";position:absolute;top:0;left:18%;right:18%;height:2.5px;
+  background:var(--gold);border-radius:0 0 3px 3px;
 }
-.nav-badge{
-  position:absolute;top:5px;right:calc(50% - 20px);
-  background:var(--green);color:#fff;font-size:9px;font-weight:800;
-  min-width:16px;height:16px;padding:0 4px;border-radius:99px;
-  display:grid;place-items:center;
+.nav-count{
+  font-size:9.5px;font-weight:700;color:inherit;opacity:.85;
+  line-height:1;
 }
 
 /* Modal Bottom-Sheet */
 .modal-backdrop{
-  position:fixed;inset:0;background:#0e211acc;
+  position:fixed;inset:0;background:#0e211ab8;
   display:none;align-items:flex-end;justify-content:center;
-  z-index:60;backdrop-filter:blur(2px);
+  z-index:60;
 }
 .modal-backdrop.show{display:flex}
 .modal{
-  width:100%;max-width:540px;max-height:92dvh;
-  background:#fff;border-radius:20px 20px 0 0;
-  padding:14px 18px calc(20px + var(--safe-bottom));
+  width:100%;max-width:540px;max-height:90dvh;
+  background:var(--surface);border-radius:18px 18px 0 0;
+  padding:12px 18px calc(18px + var(--safe-bottom));
   overflow-y:auto;-webkit-overflow-scrolling:touch;
-  box-shadow:0 -10px 40px #0004;
-  animation:sheetUp .22s ease;
+  box-shadow:0 -8px 32px rgba(0,0,0,.22);
 }
-@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.sheet-handle{width:40px;height:4px;background:#d5ded8;border-radius:99px;margin:0 auto 14px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.modal-head h2{margin:0;font:800 18px Manrope;color:var(--green)}
+.sheet-handle{width:36px;height:4px;background:#d3ddd6;border-radius:99px;margin:0 auto 12px}
+.modal-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.modal-head h2{margin:0;font:700 17px/1.2 "Manrope",sans-serif;color:var(--green)}
 .icon-btn{
-  border:0;background:var(--soft);color:var(--green);
-  width:38px;height:38px;border-radius:12px;font-size:22px;display:grid;place-items:center;
+  border:1px solid var(--line);background:var(--soft);color:var(--green);
+  width:34px;height:34px;border-radius:9px;font-size:19px;
+  display:grid;place-items:center;line-height:1;
 }
-.detail-row{padding:11px 0;border-bottom:1px solid #edf1ee}
-.detail-row small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.detail-row div{font-size:14.5px;color:#1e2f27;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.detail-row{padding:10px 0;border-bottom:1px solid #edf2ee}
+.detail-row:last-child{border-bottom:0}
+.detail-row small{
+  display:block;font-size:10px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.detail-row div{
+  font-size:14px;color:var(--ink);margin-top:2px;
+  white-space:pre-wrap;word-break:break-word;
+}
 
-/* Toast */
+/* Toast e Rodapé */
 .toast{
   position:fixed;left:14px;right:14px;
   bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
   max-width:512px;margin:0 auto;z-index:80;
-  padding:13px 16px;border-radius:12px;background:#16332b;color:#fff;
-  box-shadow:0 10px 30px #0003;font-size:13.5px;font-weight:600;
-  text-align:center;display:none;
+  padding:12px 15px;border-radius:10px;background:var(--green-dark);
+  color:#fff;border:1px solid #ffffff22;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  font-size:13px;font-weight:600;text-align:center;display:none;
 }
 .toast.show{display:block}
-.footer{text-align:center;color:#85918a;font-size:11px;padding:10px 14px 16px}
+.footer{text-align:center;color:#7e8c84;font-size:11px;padding:12px 14px 16px}
 
 @media print{
   .topbar,.focus-bar,.bottom-nav,.no-print,.btn,.footer{display:none!important}
@@ -288,11 +392,11 @@ textarea{min-height:96px;resize:vertical}
 <div class="app-shell">
   <header class="topbar">
     <div class="top-row">
-      <div>
+      <div class="top-titles">
         <div class="brand">T.U.C.U.V.O.R.I.</div>
-        <h1>Roda de Cura</h1>
+        <h1>Painel Administrativo</h1>
       </div>
-      <span class="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">Conectando...</span></span>
+      <span class="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">Conectando</span></span>
     </div>
   </header>
 
@@ -302,8 +406,8 @@ textarea{min-height:96px;resize:vertical}
       <select id="eventSelect"><option value="">Selecione uma edição</option></select>
     </div>
     <div class="focus-actions">
-      <button class="btn gold small" id="newEventBtn">＋ Nova edição</button>
-      <button class="btn light small" id="refreshBtn">↻ Atualizar</button>
+      <button class="btn gold small" id="newEventBtn">+ Nova edição</button>
+      <button class="btn light small" id="refreshBtn">Atualizar dados</button>
     </div>
   </div>
 
@@ -311,17 +415,33 @@ textarea{min-height:96px;resize:vertical}
     <!-- VISÃO GERAL -->
     <section class="panel" id="panel-overview">
       <div class="kpis">
-        <div class="kpi"><span>Inscrições ativas</span><strong id="kpiRegistrations">0</strong><small>Confirmadas</small></div>
-        <div class="kpi"><span>Vagas livres</span><strong id="kpiAvailable">—</strong><small id="kpiCapacity">Sem edição</small></div>
-        <div class="kpi"><span>Base de cadastros</span><strong id="kpiPeople">0</strong><small>Perfis salvos</small></div>
-        <div class="kpi"><span>Ocupação</span><strong id="kpiOccupancy">—</strong><small>Da capacidade</small></div>
+        <div class="kpi">
+          <span class="kpi-title">Inscrições ativas</span>
+          <strong class="kpi-value num" id="kpiRegistrations">0</strong>
+          <span class="kpi-sub">Confirmadas na edição</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-title">Vagas disponíveis</span>
+          <strong class="kpi-value num" id="kpiAvailable">—</strong>
+          <span class="kpi-sub" id="kpiCapacity">Sem edição</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-title">Base de cadastros</span>
+          <strong class="kpi-value num" id="kpiPeople">0</strong>
+          <span class="kpi-sub">Perfis registrados</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-title">Ocupação</span>
+          <strong class="kpi-value num" id="kpiOccupancy">—</strong>
+          <span class="kpi-sub">Da capacidade total</span>
+        </div>
       </div>
 
       <section class="card">
         <div class="card-head">
-          <div>
+          <div class="card-head-text">
             <h2>Resumo da edição</h2>
-            <p class="sub" id="overviewSubtitle">Selecione uma edição acima.</p>
+            <p class="sub" id="overviewSubtitle">Selecione uma edição para visualizar os indicadores.</p>
           </div>
           <span class="badge" id="eventStatusBadge">Sem edição</span>
         </div>
@@ -330,9 +450,9 @@ textarea{min-height:96px;resize:vertical}
 
       <section class="card">
         <div class="card-head">
-          <div>
+          <div class="card-head-text">
             <h2>Inscrições recentes</h2>
-            <p class="sub">Últimas participações registradas.</p>
+            <p class="sub">Últimas participações registradas na edição.</p>
           </div>
           <button class="btn light small auto" data-goto="registrations">Ver todas</button>
         </div>
@@ -344,9 +464,9 @@ textarea{min-height:96px;resize:vertical}
     <section class="panel" id="panel-registrations" hidden>
       <section class="card">
         <div class="card-head">
-          <div>
+          <div class="card-head-text">
             <h2>Inscrições</h2>
-            <p class="sub">Participações na edição selecionada.</p>
+            <p class="sub">Participações vinculadas à edição selecionada.</p>
           </div>
         </div>
         <div class="btn-row no-print">
@@ -369,18 +489,18 @@ textarea{min-height:96px;resize:vertical}
     <section class="panel" id="panel-people" hidden>
       <section class="card">
         <div class="card-head">
-          <div>
+          <div class="card-head-text">
             <h2>Cadastros</h2>
             <p class="sub">Base de perfis dos participantes.</p>
           </div>
-          <button class="btn light small auto no-print" id="exportPeopleBtn">CSV</button>
+          <button class="btn light small auto no-print" id="exportPeopleBtn">Exportar CSV</button>
         </div>
-        <div class="notice">Dados pessoais e informações de alergias/acessibilidade são confidenciais.</div>
+        <div class="notice">Dados pessoais e informações sobre alergias, acessibilidade e intenção são confidenciais e restritos à organização.</div>
         <div class="filter-stack no-print">
-          <input id="peopleSearch" placeholder="Buscar nome, apelido, telefone..." aria-label="Buscar cadastros">
+          <input id="peopleSearch" placeholder="Buscar por nome, preferência, telefone ou e-mail..." aria-label="Buscar cadastros">
           <select id="peopleSort">
             <option value="recent">Mais recentes</option>
-            <option value="name">Nome A–Z</option>
+            <option value="name">Nome (A–Z)</option>
           </select>
         </div>
         <div id="peopleTable" class="empty">Carregando cadastros...</div>
@@ -391,26 +511,26 @@ textarea{min-height:96px;resize:vertical}
     <section class="panel" id="panel-checklist" hidden>
       <section class="card">
         <div class="card-head">
-          <div>
-            <h2>Chamada</h2>
-            <p class="sub">Toque no participante para marcar presença.</p>
+          <div class="card-head-text">
+            <h2>Checklist de presença</h2>
+            <p class="sub">Registre o comparecimento dos inscritos na edição.</p>
           </div>
         </div>
         <div class="btn-row no-print">
           <button class="btn light small" id="exportChecklistBtn">Exportar CSV</button>
           <button class="btn light small" id="printChecklistBtn">Imprimir</button>
         </div>
-        <div class="summary-split">
+        <div class="summary-split num">
           <span id="checklistSummary">Selecione uma edição.</span>
           <span id="checklistProgress"></span>
         </div>
         <div class="progress"><i id="checklistProgressBar" style="width:0%"></i></div>
         <div class="filter-stack no-print" style="margin-top:14px">
-          <input id="checklistSearch" placeholder="Buscar participante..." aria-label="Buscar na chamada">
+          <input id="checklistSearch" placeholder="Buscar participante ou protocolo..." aria-label="Buscar na chamada">
           <select id="checklistFilter">
-            <option value="all">Todos</option>
+            <option value="all">Todos os inscritos ativos</option>
             <option value="present">Presentes</option>
-            <option value="absent">Ainda não marcado</option>
+            <option value="absent">Não marcados</option>
           </select>
         </div>
         <div id="checklistTable" class="empty">Selecione uma edição.</div>
@@ -421,12 +541,12 @@ textarea{min-height:96px;resize:vertical}
     <section class="panel" id="panel-events" hidden>
       <section class="card">
         <div class="card-head">
-          <div>
-            <h2>Edições</h2>
-            <p class="sub">Gerencie as edições da Roda de Cura.</p>
+          <div class="card-head-text">
+            <h2>Edições cadastradas</h2>
+            <p class="sub">Gerencie status, vagas e configurações de cada encontro.</p>
           </div>
         </div>
-        <button class="btn no-print" id="newEventBtn2" style="margin-bottom:14px">＋ Criar nova edição</button>
+        <button class="btn no-print" id="newEventBtn2" style="margin-bottom:14px">Nova edição</button>
         <div id="eventsList" class="list-stack"><div class="empty">Carregando edições...</div></div>
       </section>
     </section>
@@ -435,9 +555,9 @@ textarea{min-height:96px;resize:vertical}
     <section class="panel" id="panel-settings" hidden>
       <section class="card">
         <div class="card-head">
-          <div>
-            <h2>Configurações</h2>
-            <p class="sub">Os dados salvos atualizam a página pública.</p>
+          <div class="card-head-text">
+            <h2>Configurações da edição</h2>
+            <p class="sub">As alterações são sincronizadas com a página pública.</p>
           </div>
         </div>
         <div id="settingsAlert" class="alert" hidden></div>
@@ -446,19 +566,19 @@ textarea{min-height:96px;resize:vertical}
           <div class="field"><label for="eventName">Nome do encontro</label><input id="eventName" value="Roda de Cura" required></div>
           <div class="field"><label for="eventDate">Data</label><input id="eventDate" type="date" required></div>
           <div class="field"><label for="eventTime">Horário</label><input id="eventTime" placeholder="Ex.: 14h"></div>
-          <div class="field"><label for="eventPlace">Local / espaço</label><input id="eventPlace" placeholder="Nome do local"></div>
+          <div class="field"><label for="eventPlace">Local / espaço</label><input id="eventPlace" placeholder="Nome do espaço"></div>
           <div class="field"><label for="eventAddress">Endereço</label><input id="eventAddress" placeholder="Endereço completo"></div>
           <div class="field"><label for="eventCapacity">Vagas totais</label><input id="eventCapacity" type="number" min="0" step="1" value="50" required></div>
           <div class="field"><label for="eventStatus">Status das inscrições</label><select id="eventStatus"><option value="draft">Rascunho (não publicar)</option><option value="open">Abertas</option><option value="closed">Encerradas</option></select></div>
           <label class="field-check">
             <input id="enrollmentTabEnabled" type="checkbox">
             <div>
-              <span>Liberar aba “Inscrição” na página pública</span>
-              <p class="sub" style="margin-top:4px">Desmarcada: visitantes veem só o Cadastro. Marcada: libera inscrição respeitando vagas e status.</p>
+              <span class="field-check-title">Liberar aba “Inscrição” na página pública</span>
+              <p class="sub">Quando desmarcada, exibe apenas o Cadastro. Quando marcada, libera a inscrição respeitando vagas e status.</p>
             </div>
           </label>
-          <div class="field"><label for="eventDescription">Descrição do encontro</label><textarea id="eventDescription" placeholder="Informações da página pública."></textarea></div>
-          <div class="field"><label for="eventInstructions">Orientações aos participantes</label><textarea id="eventInstructions" placeholder="Preceitos, o que levar e orientações."></textarea></div>
+          <div class="field"><label for="eventDescription">Descrição do encontro</label><textarea id="eventDescription" placeholder="Informações exibidas na página pública."></textarea></div>
+          <div class="field"><label for="eventInstructions">Orientações aos participantes</label><textarea id="eventInstructions" placeholder="Preceitos, recomendações e orientações gerais."></textarea></div>
           <div class="form-actions">
             <button class="btn" type="submit" id="saveEventBtn">Salvar edição</button>
             <button class="btn light" type="button" id="clearEventBtn">Limpar formulário</button>
@@ -467,21 +587,39 @@ textarea{min-height:96px;resize:vertical}
       </section>
     </section>
 
-    <footer class="footer">T.U.C.U.V.O.R.I. · Painel interno mobile</footer>
+    <footer class="footer">T.U.C.U.V.O.R.I. · Uso interno administrativo</footer>
   </main>
 
-  <!-- Barra de navegação fixa inferior (App) -->
+  <!-- Barra Inferior de Navegação -->
   <nav class="bottom-nav no-print" aria-label="Menu principal">
-    <button class="nav-btn active" data-tab="overview"><span class="ico">🏠</span>Início</button>
-    <button class="nav-btn" data-tab="registrations"><span class="ico">📋</span>Inscrições<span class="nav-badge" id="registrationTabCount">0</span></button>
-    <button class="nav-btn" data-tab="people"><span class="ico">👥</span>Cadastros<span class="nav-badge" id="peopleTabCount">0</span></button>
-    <button class="nav-btn" data-tab="checklist"><span class="ico">✅</span>Chamada<span class="nav-badge" id="checklistTabCount">0</span></button>
-    <button class="nav-btn" data-tab="events"><span class="ico">📅</span>Edições</button>
-    <button class="nav-btn" data-tab="settings"><span class="ico">⚙️</span>Config.</button>
+    <button class="nav-btn active" data-tab="overview">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Resumo</span>
+    </button>
+    <button class="nav-btn" data-tab="registrations">
+      <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>Inscrições <span class="nav-count num" id="registrationTabCount">0</span></span>
+    </button>
+    <button class="nav-btn" data-tab="people">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Perfis <span class="nav-count num" id="peopleTabCount">0</span></span>
+    </button>
+    <button class="nav-btn" data-tab="checklist">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Chamada <span class="nav-count num" id="checklistTabCount">0</span></span>
+    </button>
+    <button class="nav-btn" data-tab="events">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Edições</span>
+    </button>
+    <button class="nav-btn" data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Ajustes</span>
+    </button>
   </nav>
 </div>
 
-<!-- Modal Detalhes (Bottom Sheet) -->
+<!-- Modal Detalhes -->
 <div class="modal-backdrop" id="personModal">
   <div class="modal">
     <div class="sheet-handle"></div>
@@ -491,7 +629,7 @@ textarea{min-height:96px;resize:vertical}
   </div>
 </div>
 
-<!-- Modal Editar (Bottom Sheet) -->
+<!-- Modal Editar -->
 <div class="modal-backdrop" id="editPersonModal">
   <div class="modal">
     <div class="sheet-handle"></div>
@@ -606,30 +744,30 @@ function renderOverview(){
   const e=eventRecord(activeId),exists=!!activeId&&!!(events[activeId]||publicEvents[activeId]),cap=capacity(e),count=exists?countForEvent(activeId):0,left=Math.max(0,cap-count),pct=cap?Math.min(100,count/cap*100):0;
   $("kpiRegistrations").textContent=count;
   $("kpiAvailable").textContent=exists?left:"—";
-  $("kpiCapacity").textContent=exists?`${cap} vagas totais`:"Sem edição";
+  $("kpiCapacity").textContent=exists?`${cap} vagas configuradas`:"Sem edição";
   $("kpiPeople").textContent=Object.keys(profiles).length;
   $("kpiOccupancy").textContent=exists?`${pct.toFixed(0)}%`:"—";
   const status=e.status==="open"?"Abertas":e.status==="closed"?"Encerradas":e.status==="draft"?"Rascunho":"Não publicado";
   $("eventStatusBadge").textContent=exists?status:"Sem edição";
   $("eventStatusBadge").className="badge "+(e.status==="open"?"open":e.status==="closed"?"closed":"pending");
-  $("overviewSubtitle").textContent=exists?`${e.edition||"Edição"} · ${e.name||"Roda de Cura"}`:"Selecione uma edição acima.";
+  $("overviewSubtitle").textContent=exists?`${e.edition||"Edição"} · ${e.name||"Roda de Cura"}`:"Selecione uma edição para visualizar os indicadores.";
   $("overviewSummary").innerHTML=exists?`
     <div class="summary-meta">
-      <span><b>Data:</b> ${dateBR(e.date)} · ${esc(e.time||"Horário não informado")}</span>
-      <span><b>Local:</b> ${esc(e.place||"Não informado")}</span>
+      <span><strong>Data:</strong> ${dateBR(e.date)} · ${esc(e.time||"Horário não informado")}</span>
+      <span><strong>Local:</strong> ${esc(e.place||"Não informado")}</span>
     </div>
     <div class="progress"><i style="width:${pct}%"></i></div>
-    <div class="summary-split"><span>${count} ativa(s)</span><span>${left} livre(s) de ${cap}</span></div>
+    <div class="summary-split num"><span>${count} inscrição(ões) ativa(s)</span><span>${left} livre(s) de ${cap}</span></div>
     <p class="sub" style="margin-top:12px">${esc(e.description||"Sem descrição cadastrada.")}</p>
   `:'<div class="empty">Nenhuma edição selecionada.</div>';
 
   const recent=registrationsForEvent(activeId).filter(([,r])=>r.status!=="cancelled").sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).slice(0,5);
   $("recentRegistrations").innerHTML=recent.length?`<div class="list-stack">${recent.map(([id,r])=>`
-    <div class="item-card" style="padding:12px">
-      <div class="item-top" style="margin-bottom:0">
+    <div class="item-card">
+      <div class="item-top">
         <div>
-          <div class="item-name" style="font-size:14.5px">${esc(r.name||"—")}</div>
-          <div class="item-sub">Protocolo: ${esc(r.protocol||id)} · ${dateTime(r.createdAt)}</div>
+          <div class="item-name">${esc(r.name||"—")}</div>
+          <div class="item-sub num">Protocolo ${esc(r.protocol||id)} · ${dateTime(r.createdAt)}</div>
         </div>
         <span class="badge open">Ativa</span>
       </div>
@@ -645,15 +783,15 @@ function renderRegistrations(){
       <div class="item-top">
         <div>
           <div class="item-name">${esc(r.name||"—")}</div>
-          ${r.preferredName?`<div class="item-sub">Chamado(a) de: ${esc(r.preferredName)}</div>`:""}
+          ${r.preferredName?`<div class="item-sub">Preferência: ${esc(r.preferredName)}</div>`:""}
         </div>
         <span class="badge ${r.status==="cancelled"?"cancelled":"open"}">${r.status==="cancelled"?"Cancelada":"Ativa"}</span>
       </div>
-      <div class="item-grid">
+      <div class="item-grid num">
         <div class="meta-box"><small>WhatsApp</small><span>${esc(r.phone||"—")}</span></div>
         <div class="meta-box"><small>Nascimento</small><span>${dateBR(r.birthDate)}</span></div>
         <div class="meta-box"><small>Protocolo</small><span>${esc(r.protocol||id)}</span></div>
-        <div class="meta-box"><small>Data</small><span>${dateTime(r.createdAt)}</span></div>
+        <div class="meta-box"><small>Registrado em</small><span>${dateTime(r.createdAt)}</span></div>
       </div>
       <div class="item-actions no-print">
         ${r.status==="cancelled"
@@ -661,7 +799,7 @@ function renderRegistrations(){
           :`<button class="btn small danger" data-cancel="${esc(id)}">Cancelar</button>`}
         <button class="btn small ghost" data-delete-registration="${esc(id)}">Apagar</button>
       </div>
-    </div>`).join("")}</div>`:'<div class="empty">Nenhuma inscrição encontrada.</div>';
+    </div>`).join("")}</div>`:'<div class="empty">Nenhuma inscrição encontrada para os filtros selecionados.</div>';
 }
 $("registrationSearch").oninput=renderRegistrations;
 $("registrationStatus").onchange=renderRegistrations;
@@ -670,17 +808,17 @@ $("registrationsTable").addEventListener("click",async ev=>{
   const id=b.dataset.cancel||b.dataset.reactivate||b.dataset.deleteRegistration;if(!id)return;
   const r=registrations[id];if(!r)return;
   if(b.dataset.deleteRegistration){
-    if(!confirm(`Apagar definitivamente a inscrição de ${r.name||"participante"}?`))return;
+    if(!confirm(`Apagar definitivamente a inscrição de ${r.name||"participante"}? Essa ação não poderá ser desfeita.`))return;
     try{
       const patch={};patch[`${ROOT}/registrations/${id}`]=null;patch[`${ROOT}/events/${r.eventId}/participants/${id}`]=null;
       await update(ref(db),patch);
       if(r.status!=="cancelled")for(const path of [`${ROOT}/events/${r.eventId}/registeredCount`,`${ROOT}/publicEvents/${r.eventId}/registeredCount`])await runTransaction(ref(db,path),v=>Math.max(0,(Number(v)||0)-1));
-      toast("Inscrição apagada.");
+      toast("Inscrição apagada definitivamente.");
     }catch(err){toast("Erro: "+firebaseError(err))}
     return;
   }
   const cancel=!!b.dataset.cancel;
-  if(!confirm(cancel?`Cancelar a inscrição de ${r.name||"participante"}?`:`Reativar a inscrição de ${r.name||"participante"}?`))return;
+  if(!confirm(cancel?`Cancelar a inscrição de ${r.name||"participante"}? A vaga será liberada.`:`Reativar a inscrição de ${r.name||"participante"}?`))return;
   try{
     const nextStatus=cancel?"cancelled":"active",delta=cancel?-1:1,patch={};
     patch[`${ROOT}/registrations/${id}/status`]=nextStatus;
@@ -688,7 +826,7 @@ $("registrationsTable").addEventListener("click",async ev=>{
     patch[`${ROOT}/events/${r.eventId}/participants/${id}/updatedAt`]=Date.now();
     await update(ref(db),patch);
     for(const path of [`${ROOT}/events/${r.eventId}/registeredCount`,`${ROOT}/publicEvents/${r.eventId}/registeredCount`])await runTransaction(ref(db,path),v=>Math.max(0,(Number(v)||0)+delta));
-    toast(cancel?"Inscrição cancelada.":"Inscrição reativada.");
+    toast(cancel?"Inscrição cancelada e vaga liberada.":"Inscrição reativada.");
   }catch(err){toast("Erro: "+firebaseError(err))}
 });
 
@@ -698,19 +836,19 @@ function renderPeople(){
   rows.sort((a,b)=>sort==="name"?String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR"):(b[1].createdAt||0)-(a[1].createdAt||0));
   $("peopleTable").innerHTML=rows.length?`<div class="list-stack">${rows.map(([id,p])=>`
     <div class="item-card">
-      <div class="item-top" style="margin-bottom:6px">
+      <div class="item-top">
         <div>
           <div class="item-name">${esc(p.name||"—")}</div>
-          ${p.preferredName?`<div class="item-sub">${esc(p.preferredName)}</div>`:""}
+          ${p.preferredName?`<div class="item-sub">Preferência: ${esc(p.preferredName)}</div>`:""}
         </div>
       </div>
-      <div class="item-grid">
+      <div class="item-grid num">
         <div class="meta-box"><small>WhatsApp</small><span>${esc(p.phone||"—")}</span></div>
         <div class="meta-box"><small>Nascimento</small><span>${dateBR(p.birthDate)}</span></div>
         <div class="meta-box" style="grid-column:1/-1"><small>E-mail</small><span>${esc(p.email||"—")}</span></div>
       </div>
       <div class="btn-row-3 no-print">
-        <button class="btn small light" data-view-person="${esc(id)}">Ver</button>
+        <button class="btn small light" data-view-person="${esc(id)}">Ver dados</button>
         <button class="btn small gold" data-edit-person="${esc(id)}">Editar</button>
         <button class="btn small danger" data-delete-person="${esc(id)}">Apagar</button>
       </div>
@@ -722,7 +860,7 @@ $("peopleTable").addEventListener("click",async ev=>{
   const b=ev.target.closest("button");if(!b)return;
   const id=b.dataset.viewPerson||b.dataset.editPerson||b.dataset.deletePerson,p=profiles[id];if(!p)return;
   if(b.dataset.deletePerson){
-    if(!confirm(`Apagar o cadastro de ${p.name||"participante"}?`))return;
+    if(!confirm(`Apagar definitivamente o cadastro de ${p.name||"participante"}? As inscrições já realizadas serão mantidas como histórico.`))return;
     try{await remove(ref(db,`${ROOT}/participants/${id}`));toast("Cadastro apagado.");}
     catch(err){toast("Erro: "+firebaseError(err))}
     return;
@@ -734,10 +872,10 @@ $("peopleTable").addEventListener("click",async ev=>{
       ["Contato de emergência",`${p.emergencyName||"—"} · ${p.emergencyPhone||"—"}`],
       ["Já participou",p.participatedBefore],["Intenção / pedido",p.healingIntent],
       ["Restrições / acessibilidade",p.restrictions],["Possui alergias",p.hasAllergies],
-      ["Detalhes das alergias",p.allergyDetails],["Como conheceu",p.discoverySource],
-      ["Preceito",p.preceptAccepted?"Confirmado":"Não registrado"],
-      ["Privacidade",p.privacyNoticeAcknowledged?"Ciente":"Não registrado"],
-      ["WhatsApp autorizado",p.whatsappContactConsent?"Sim":"Não"],
+      ["Detalhes das alergias",p.allergyDetails],["Como conheceu a casa",p.discoverySource],
+      ["Orientação de preceito",p.preceptAccepted?"Confirmada":"Não registrada"],
+      ["Aviso de privacidade",p.privacyNoticeAcknowledged?"Ciente":"Não registrado"],
+      ["Contato por WhatsApp",p.whatsappContactConsent?"Autorizado":"Não autorizado"],
       ["Criado em",dateTime(p.createdAt)]
     ];
     $("personDetails").innerHTML=fields.map(([k,v])=>`<div class="detail-row"><small>${esc(k)}</small><div>${esc(v||"—")}</div></div>`).join("");
@@ -780,13 +918,13 @@ function renderChecklist(){
     <label class="check-card ${r.attended===true?"is-present":""}">
       <div class="check-info">
         <strong>${esc(r.name||"—")}</strong>
-        <small>Prot.: ${esc(r.protocol||id)}${r.phone?" · "+esc(r.phone):""}</small>
+        <small class="num">Protocolo ${esc(r.protocol||id)}${r.phone?" · "+esc(r.phone):""}</small>
       </div>
       <div class="check-toggle">
-        <span>${r.attended===true?"Presente":"Marcar"}</span>
+        <span>${r.attended===true?"Presente":"Pendente"}</span>
         <input type="checkbox" data-attendance="${esc(id)}" ${r.attended===true?"checked":""}>
       </div>
-    </label>`).join("")}</div>`:'<div class="empty">Nenhum participante encontrado na chamada.</div>';
+    </label>`).join("")}</div>`:'<div class="empty">Nenhuma inscrição corresponde ao filtro selecionado.</div>';
 }
 $("checklistSearch").oninput=renderChecklist;
 $("checklistFilter").onchange=renderChecklist;
@@ -797,13 +935,13 @@ $("checklistTable").addEventListener("change",async ev=>{
   patch[`${ROOT}/registrations/${id}/attended`]=attended;
   patch[`${ROOT}/registrations/${id}/attendanceUpdatedAt`]=Date.now();
   patch[`${ROOT}/events/${r.eventId}/participants/${id}/attended`]=attended;
-  try{await update(ref(db),patch);toast(attended?"Presença registrada!":"Presença desmarcada.");}
+  try{await update(ref(db),patch);toast(attended?"Presença registrada.":"Presença desmarcada.");}
   catch(err){input.checked=!attended;toast("Erro ao salvar presença: "+firebaseError(err))}
 });
 
 $("exportChecklistBtn").onclick=()=>{
   const rows=registrationsForEvent(activeId).filter(([,r])=>r&&r.status!=="cancelled").sort((a,b)=>String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR")).map(([id,r])=>[r.name||"",r.protocol||id,r.attended===true?"Presente":"Não marcado"]);
-  if(!rows.length)return toast("Não há inscrições ativas.");
+  if(!rows.length)return toast("Não há inscrições ativas para a chamada.");
   exportCSV("checklist-presenca-roda-de-cura.csv",["Participante","Protocolo","Presença"],rows);
 };
 $("printChecklistBtn").onclick=()=>window.print();
@@ -813,15 +951,15 @@ function renderEventsList(){
   $("eventsList").innerHTML=rows.length?rows.map(([id,e])=>{
     const count=countForEvent(id),cap=capacity(e),status=e.status==="open"?"Abertas":e.status==="closed"?"Encerradas":"Rascunho";
     return `<div class="item-card ${id===activeId?"selected":""}">
-      <div class="item-top" style="margin-bottom:4px">
+      <div class="item-top">
         <div>
           <div class="item-name">${esc(e.edition||"Edição")} · ${esc(e.name||"Roda de Cura")}</div>
-          <div class="item-sub">${dateBR(e.date)} · ${esc(e.time||"Horário não informado")} · ${count}/${cap} vagas</div>
+          <div class="item-sub num">${dateBR(e.date)} · ${esc(e.time||"Horário não informado")} · ${count}/${cap} vagas</div>
         </div>
         <span class="badge ${e.status==="open"?"open":e.status==="closed"?"closed":"pending"}">${status}</span>
       </div>
       <div class="item-actions">
-        <button class="btn small light" data-select-event="${esc(id)}">Abrir</button>
+        <button class="btn small light" data-select-event="${esc(id)}">Selecionar</button>
         <button class="btn small gold" data-config-event="${esc(id)}">Configurar</button>
       </div>
     </div>`;
@@ -851,7 +989,7 @@ $("eventForm").onsubmit=async ev=>{
     description:$("eventDescription").value.trim(),instructions:$("eventInstructions").value.trim(),
     updatedAt:Date.now()
   };
-  if(!data.edition||!data.name||!data.date)return alertBox("settingsAlert","Preencha identificação, nome e data.");
+  if(!data.edition||!data.name||!data.date)return alertBox("settingsAlert","Preencha identificação, nome e data da edição.");
   try{
     let id=activeId;
     if(!id||!events[id]){
@@ -866,10 +1004,10 @@ $("eventForm").onsubmit=async ev=>{
     updates[`${ROOT}/publicEvents/${id}`]=publicData;
     await update(ref(db),updates);
     activeId=id;editingEventId=id;
-    alertBox("settingsAlert","Edição salva com sucesso!","ok");
-    toast("Edição salva e publicada.");
+    alertBox("settingsAlert","Edição salva. Os dados públicos foram atualizados.","ok");
+    toast("Edição salva e publicada conforme o status selecionado.");
     renderAll();
-  }catch(err){alertBox("settingsAlert","Erro ao salvar: "+firebaseError(err));}
+  }catch(err){alertBox("settingsAlert","Não foi possível salvar: "+firebaseError(err));}
 };
 
 function exportCSV(filename,headers,rows){
