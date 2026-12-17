@@ -2,301 +2,446 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<meta name="theme-color" content="#173b32">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#142f29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ADM Tucuvori | Roda de Cura</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#173b32;--green2:#245346;--green3:#34715c;--gold:#b99a5b;
-  --ink:#202b27;--muted:#718078;--bg:#f3f6f3;--surface:#fff;
-  --line:#e1e8e2;--soft:#edf3ef;--red:#a8443d;--redbg:#fff2f0;
-  --blue:#365d80;--shadow:0 10px 30px rgba(25,49,39,.055);--radius:16px
+  --green:#173b32;--green-dark:#122c26;--green2:#245346;--green3:#34715c;--gold:#c5a460;
+  --ink:#1b2622;--muted:#687770;--bg:#f2f5f2;--surface:#fff;
+  --line:#e1e8e2;--soft:#edf3ef;--red:#b3413a;--redbg:#fff0ee;
+  --shadow:0 4px 16px rgba(20,47,41,.06);
+  --radius:16px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --nav-h:68px;
 }
-*{box-sizing:border-box}
-html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b99a5b66;outline-offset:2px}
 
-/* Header */
-.topbar{background:linear-gradient(115deg,#142f29,#1b4438 65%,#285b49);color:#fff;border-bottom:3px solid var(--gold)}
-.top-inner{max-width:1440px;margin:auto;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-size:11px;letter-spacing:.2em;font-weight:800;color:#dfc992}
-.topbar h1{font:800 25px Manrope;margin:4px 0;line-height:1.2}
-.topbar p{margin:0;color:#d7e4dc;font-size:13.5px}
-.top-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.connection{font-size:12px;color:#e1ece5;display:flex;align-items:center;gap:7px;background:#ffffff14;padding:7px 12px;border-radius:99px;border:1px solid #ffffff1a}
-.dot{width:8px;height:8px;border-radius:50%;background:#e0b95d;flex-shrink:0}
-.dot.online{background:#63c58c}
+/* Container estilo App Mobile centralizado caso abra no PC */
+.app-shell{
+  width:100%;
+  max-width:540px;
+  min-height:100dvh;
+  margin:0 auto;
+  background:var(--bg);
+  position:relative;
+  padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 24px);
+  box-shadow:0 0 40px rgba(0,0,0,.06);
+}
+
+/* Header compacto */
+.topbar{
+  background:linear-gradient(135deg,var(--green-dark),var(--green) 60%,#285b49);
+  color:#fff;
+  padding:calc(16px + var(--safe-top)) 16px 16px;
+  border-bottom:3px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:10px;letter-spacing:.2em;font-weight:800;color:#e4ce97;text-transform:uppercase}
+.topbar h1{font:800 19px Manrope;margin:2px 0 0;line-height:1.15}
+.connection{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;color:#e8f2ec;
+  background:#ffffff1a;padding:6px 10px;border-radius:99px;
+  white-space:nowrap;flex-shrink:0;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#e0b95d}
+.dot.online{background:#63c58c;box-shadow:0 0 0 3px #63c58c33}
 .dot.error{background:#ef8077}
 
-/* Layout */
-.shell{max-width:1440px;margin:24px auto;padding:0 24px 45px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:17px}
-.event-select{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:260px}
-.event-select label{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
-select,input,textarea{border:1px solid #d9e2db;border-radius:9px;background:#fff;color:var(--ink);padding:10px 12px;min-height:42px;transition:border-color .2s,box-shadow .2s}
-select:focus,input:focus,textarea:focus{outline:none;border-color:#75a088;box-shadow:0 0 0 3px #34715c18}
-.event-select select{flex:1;min-width:220px;max-width:460px}
+/* Barra da edição em foco */
+.focus-bar{
+  background:#fff;
+  padding:12px 16px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.focus-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px}
+.focus-bar select{
+  width:100%;height:46px;padding:0 12px;border-radius:12px;
+  border:1.5px solid #d4dfd7;background:#f9fbf9;color:var(--ink);
+  font-size:15px;font-weight:600;
+}
+.focus-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-/* Tabs */
-.tabs{display:flex;gap:5px;padding:5px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--shadow);margin-bottom:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{border:0;background:transparent;color:var(--muted);font-weight:700;padding:11px 16px;border-radius:9px;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;transition:background .15s,color .15s}
-.tab:hover{background:#f3f6f3;color:var(--green)}
-.tab.active{background:var(--green);color:#fff}
-.tab .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#00000012;font-size:11px}
-.tab.active .count{background:#ffffff26}
-
-/* Panels & Grid */
+/* Conteúdo principal */
+.content{padding:14px 14px 0}
 .panel[hidden]{display:none!important}
-.grid{display:grid;gap:15px}
-.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
-.card,.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.kpi{padding:18px 20px}
-.kpi span{display:block;color:var(--muted);font-size:12px;font-weight:600}
-.kpi strong{display:block;color:var(--green);font:800 27px Manrope;margin:6px 0 2px}
-.kpi small{color:var(--muted);font-size:11px}
 
-.card{padding:21px;margin-bottom:15px}
-.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px;flex-wrap:wrap}
-.card h2{font:700 17px Manrope;color:var(--green);margin:0}
-.sub{color:var(--muted);font-size:12px;margin:4px 0 0}
+/* KPIs 2x2 */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:var(--shadow);
+}
+.kpi span{display:block;color:var(--muted);font-size:11px;font-weight:600;line-height:1.25}
+.kpi strong{display:block;color:var(--green);font:800 26px Manrope;margin:6px 0 2px;line-height:1}
+.kpi small{color:var(--muted);font-size:10.5px}
 
-/* Buttons */
-.btn{border:1px solid transparent;border-radius:9px;min-height:40px;padding:9px 14px;background:var(--green);color:#fff;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .15s,opacity .15s}
-.btn:hover{background:var(--green2)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.light{background:var(--soft);border-color:#dce7df;color:var(--green)}
-.btn.light:hover{background:#e1ece5}
-.btn.gold{background:#f6f0e2;border-color:#e9ddb9;color:#765f2b}
-.btn.gold:hover{background:#ede4cf}
-.btn.danger{background:var(--redbg);border-color:#f0d8d4;color:var(--red)}
-.btn.danger:hover{background:#ffe5e2}
-.btn.small{min-height:33px;padding:6px 11px;font-size:11.5px}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
-.btn.ghost:hover{background:#f7f9f7;color:var(--ink)}
+/* Cards */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card h2{font:800 17px Manrope;color:var(--green);margin:0;line-height:1.2}
+.sub{color:var(--muted);font-size:12.5px;margin:3px 0 0;line-height:1.35}
 
-/* Progress & Summary */
-.summary-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#4e5e55;font-size:13px}
-.progress{height:8px;border-radius:99px;background:#e9eee9;overflow:hidden;margin:14px 0 8px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,#34715c,#b99a5b);border-radius:99px;transition:width .35s ease}
+/* Botões Touch-Friendly */
+.btn{
+  border:1px solid transparent;border-radius:12px;
+  min-height:44px;padding:10px 14px;
+  background:var(--green);color:#fff;font-weight:700;font-size:13.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;transition:transform .08s ease,opacity .15s;
+}
+.btn:active{transform:scale(.98)}
+.btn.auto{width:auto}
+.btn.light{background:var(--soft);border-color:#d6e3da;color:var(--green)}
+.btn.gold{background:#f7f1e3;border-color:#e8dcb8;color:#6f5823}
+.btn.danger{background:var(--redbg);border-color:#f0d4d0;color:var(--red)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--muted)}
+.btn.small{min-height:38px;padding:7px 12px;font-size:12.5px;border-radius:10px}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.btn-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 
-/* Search / Filter Bars */
-.toolbar-line{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.toolbar-line input{flex:1;min-width:200px}
-.toolbar-line select{min-width:170px}
+/* Inputs Mobile (16px evita zoom no iPhone) */
+input,select,textarea{
+  width:100%;min-height:46px;padding:11px 13px;
+  border:1.5px solid #d5e0d8;border-radius:12px;
+  background:#fff;color:var(--ink);font-size:16px;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#34715c;box-shadow:0 0 0 3px #34715c1a}
+textarea{min-height:96px;resize:vertical}
 
-/* Tables */
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;background:#fff}
-table{width:100%;border-collapse:collapse;min-width:720px}
-th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #edf0ed;vertical-align:middle}
-th{background:#f7f9f7;color:#69786f;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-td{font-size:12.5px}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fbfcfb}
-td .btn{margin:2px 2px 2px 0}
-.person-name{font-weight:700;color:#293c33}
-.muted{color:var(--muted)}
+.filter-stack{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 
-/* Badges & Alerts */
-.badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;font-size:10.5px;font-weight:700;background:#eef3ef;color:#456052;white-space:nowrap}
-.badge.open{background:#eaf5ed;color:#246344}
-.badge.closed,.badge.cancelled{background:#fff0ee;color:#a8443d}
-.badge.pending{background:#fbf4e4;color:#856b2d}
-.badge.active{background:#eaf1f8;color:#365d80}
-.empty{padding:28px 18px;text-align:center;color:var(--muted);font-size:13px}
+/* Progresso */
+.progress{height:10px;border-radius:99px;background:#e6ece7;overflow:hidden;margin:12px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#34715c,#c5a460);border-radius:99px;transition:width .35s ease}
+.summary-meta{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#3e4f46}
+.summary-split{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--green)}
 
-/* Forms */
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field label{display:block;font-size:12px;font-weight:700;color:#405449;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%}
-.field.full{grid-column:1/-1}
-.field textarea{min-height:92px;resize:vertical}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.notice{padding:12px 14px;border-radius:10px;background:#f7f3e8;border:1px solid #eadfbe;color:#6f5c30;font-size:12px;margin-bottom:14px;line-height:1.5}
-.alert{padding:11px 13px;border-radius:9px;margin:12px 0;font-size:12.5px}
-.alert.error{background:var(--redbg);color:var(--red);border:1px solid #f0d8d4}
-.alert.ok{background:#edf7ef;color:#246344;border:1px solid #d5ead9}
+/* Badges */
+.badge{
+  display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;
+  font-size:11px;font-weight:700;background:#eef3ef;color:#3d5749;white-space:nowrap;
+}
+.badge.open{background:#e4f5e9;color:#1d5e3d}
+.badge.closed,.badge.cancelled{background:#ffeae8;color:#a83b34}
+.badge.pending{background:#fcf3df;color:#7d6224}
+
+/* Lista de Cards (substitui tabelas no mobile!) */
+.list-stack{display:flex;flex-direction:column;gap:10px}
+.item-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:0 2px 8px rgba(20,47,41,.035);
+}
+.item-card.selected{border:2px solid var(--green3);background:#f6faf7}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.item-name{font:700 15.5px Manrope;color:#1e332a;line-height:1.25}
+.item-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;padding:10px 0;border-top:1px solid #edf1ee;border-bottom:1px solid #edf1ee}
+.meta-box small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.meta-box span{display:block;font-size:13px;font-weight:600;color:#2c3f36;margin-top:1px;word-break:break-word}
+.item-actions{display:flex;gap:8px;margin-top:10px}
+
+/* Checklist Card (1 toque) */
+.check-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:14px;cursor:pointer;user-select:none;transition:all .15s ease;
+}
+.check-card.is-present{
+  border-color:#2c7a52;background:#f0faf4;
+}
+.check-info{flex:1;min-width:0}
+.check-info strong{display:block;font:700 15px Manrope;color:#1e332a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check-info small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.check-toggle{
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+  font-size:12px;font-weight:800;color:var(--muted);
+}
+.check-card.is-present .check-toggle{color:#1d6b43}
+.check-toggle input{
+  width:24px;height:24px;min-height:24px;margin:0;accent-color:#1d6b43;cursor:pointer;
+}
+
+/* Formulários */
+.form-stack{display:flex;flex-direction:column;gap:13px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#354a3f;margin-bottom:5px}
+.field-check{
+  display:flex;align-items:flex-start;gap:12px;background:#f5f8f6;
+  border:1px solid var(--line);border-radius:12px;padding:13px;
+}
+.field-check input{width:22px;height:22px;min-height:22px;margin:2px 0 0;flex-shrink:0;accent-color:var(--green)}
+.field-check span{font-size:13.5px;font-weight:700;color:var(--green);line-height:1.3}
+.form-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+
+/* Avisos */
+.notice{
+  padding:12px 13px;border-radius:12px;background:#f9f4e7;border:1px solid #eadcb8;
+  color:#6c5829;font-size:12.5px;line-height:1.4;margin-bottom:14px;
+}
+.alert{padding:12px 14px;border-radius:12px;margin:0 0 14px;font-size:13px;font-weight:600}
+.alert.error{background:var(--redbg);color:var(--red);border:1px solid #f0d4d0}
+.alert.ok{background:#e7f6ec;color:#1d5e3d;border:1px solid #c9e6d3}
 .alert[hidden]{display:none}
+.empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:13.5px;background:#f8faf8;border-radius:12px;border:1px dashed #d3ded6}
 
-/* Events List */
-.event-list{display:grid;gap:10px}
-.event-item{border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;justify-content:space-between;gap:14px;align-items:center;transition:border-color .15s}
-.event-item.selected{border-color:#9cb9a4;background:#f6faf6}
-.event-item strong{display:block;color:#30483c;font-size:14.5px}
-.event-item small{color:var(--muted);font-size:12px}
-.event-actions{display:flex;gap:7px;flex-wrap:wrap;flex-shrink:0}
+/* Bottom Navigation Bar (Estilo App) */
+.bottom-nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;
+  width:100%;max-width:540px;
+  height:calc(var(--nav-h) + var(--safe-bottom));
+  padding-bottom:var(--safe-bottom);
+  background:#fffffffa;
+  backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(6,1fr);
+  z-index:40;
+  box-shadow:0 -4px 20px rgba(0,0,0,.05);
+}
+.nav-btn{
+  border:0;background:transparent;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:6px 2px;position:relative;
+  font-size:10px;font-weight:700;letter-spacing:-.01em;
+}
+.nav-btn .ico{font-size:19px;line-height:1;transition:transform .15s}
+.nav-btn.active{color:var(--green)}
+.nav-btn.active .ico{transform:translateY(-2px)}
+.nav-btn.active::before{
+  content:"";position:absolute;top:0;left:22%;right:22%;height:3px;
+  background:var(--gold);border-radius:0 0 4px 4px;
+}
+.nav-badge{
+  position:absolute;top:5px;right:calc(50% - 20px);
+  background:var(--green);color:#fff;font-size:9px;font-weight:800;
+  min-width:16px;height:16px;padding:0 4px;border-radius:99px;
+  display:grid;place-items:center;
+}
 
-/* Modals */
-.modal-backdrop{position:fixed;inset:0;background:#10241dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(2px)}
+/* Modal Bottom-Sheet */
+.modal-backdrop{
+  position:fixed;inset:0;background:#0e211acc;
+  display:none;align-items:flex-end;justify-content:center;
+  z-index:60;backdrop-filter:blur(2px);
+}
 .modal-backdrop.show{display:flex}
-.modal{width:min(100%,650px);max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:17px;padding:22px;box-shadow:0 25px 80px #0003}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.modal-head h2{margin:0;font:700 18px Manrope;color:var(--green)}
-.icon-btn{border:0;background:var(--soft);color:var(--green);width:36px;height:36px;border-radius:10px;font-size:20px;display:grid;place-items:center;flex-shrink:0}
+.modal{
+  width:100%;max-width:540px;max-height:92dvh;
+  background:#fff;border-radius:20px 20px 0 0;
+  padding:14px 18px calc(20px + var(--safe-bottom));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  box-shadow:0 -10px 40px #0004;
+  animation:sheetUp .22s ease;
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-handle{width:40px;height:4px;background:#d5ded8;border-radius:99px;margin:0 auto 14px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.modal-head h2{margin:0;font:800 18px Manrope;color:var(--green)}
+.icon-btn{
+  border:0;background:var(--soft);color:var(--green);
+  width:38px;height:38px;border-radius:12px;font-size:22px;display:grid;place-items:center;
+}
+.detail-row{padding:11px 0;border-bottom:1px solid #edf1ee}
+.detail-row small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.detail-row div{font-size:14.5px;color:#1e2f27;margin-top:2px;white-space:pre-wrap;word-break:break-word}
 
-/* Toast & Footer */
-.toast{position:fixed;right:20px;bottom:20px;z-index:80;max-width:min(420px,calc(100% - 32px));padding:13px 16px;border-radius:11px;background:#1e3e32;color:#fff;box-shadow:0 12px 35px #0002;font-size:13px;display:none}
+/* Toast */
+.toast{
+  position:fixed;left:14px;right:14px;
+  bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
+  max-width:512px;margin:0 auto;z-index:80;
+  padding:13px 16px;border-radius:12px;background:#16332b;color:#fff;
+  box-shadow:0 10px 30px #0003;font-size:13.5px;font-weight:600;
+  text-align:center;display:none;
+}
 .toast.show{display:block}
-.footer{text-align:center;color:#87928b;font-size:11.5px;padding:20px 12px}
+.footer{text-align:center;color:#85918a;font-size:11px;padding:10px 14px 16px}
 
-/* ===========================
-   RESPONSIVIDADE
-   =========================== */
-
-/* Tablets */
-@media(max-width:1024px){
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .top-inner{padding:20px}
-  .shell{padding:0 16px 35px;margin:18px auto}
-}
-
-/* Celulares grandes / Phablets */
-@media(max-width:768px){
-  .toolbar{flex-direction:column;align-items:stretch}
-  .event-select{flex-direction:column;align-items:stretch;gap:6px;min-width:0}
-  .event-select select{max-width:100%;width:100%}
-  .toolbar > .toolbar-line{display:grid;grid-template-columns:1fr 1fr;width:100%}
-  .toolbar > .toolbar-line .btn{width:100%}
-  .card-head{flex-direction:column;align-items:stretch}
-  .card-head > .toolbar-line{width:100%}
-  .card-head > .toolbar-line .btn{flex:1}
-  .card-head > .btn,.card-head > .badge{align-self:flex-start}
-  .toolbar-line input,.toolbar-line select{width:100%;min-width:0}
-}
-
-/* Celulares */
-@media(max-width:600px){
-  /* Evita zoom automático no iOS ao focar inputs */
-  select,input,textarea{font-size:16px}
-  .top-inner{align-items:flex-start;flex-direction:column;padding:18px 16px;gap:12px}
-  .topbar h1{font-size:22px}
-  .topbar p{font-size:12.5px}
-  .top-actions{width:100%}
-  .connection{width:100%;justify-content:center}
-  .shell{padding:0 12px 30px;margin:14px auto}
-  .tabs{border-radius:11px;padding:4px;margin-bottom:14px}
-  .tab{padding:10px 12px;font-size:12.5px}
-  .kpis{gap:10px;margin-bottom:12px}
-  .kpi{padding:14px}
-  .kpi strong{font-size:23px}
-  .card{padding:16px;border-radius:14px}
-  .form-grid{grid-template-columns:1fr;gap:12px}
-  .field.full{grid-column:auto}
-  .form-actions{flex-direction:column}
-  .form-actions .btn{width:100%;min-height:44px}
-  .event-item{align-items:stretch;flex-direction:column;padding:14px}
-  .event-actions{width:100%}
-  .event-actions .btn{flex:1}
-  .modal-backdrop{padding:10px;align-items:flex-end}
-  .modal{padding:18px;border-radius:16px 16px 12px 12px;max-height:88vh}
-  .toast{left:16px;right:16px;bottom:16px;max-width:none;text-align:center}
-}
-
-/* Celulares muito pequenos */
-@media(max-width:380px){
-  .kpis{grid-template-columns:1fr}
-  .toolbar > .toolbar-line{grid-template-columns:1fr}
-}
-
-/* Impressão */
 @media print{
-  .topbar,.toolbar,.tabs,.no-print,.btn,.footer{display:none!important}
-  .shell{margin:0;padding:0;max-width:100%}
+  .topbar,.focus-bar,.bottom-nav,.no-print,.btn,.footer{display:none!important}
+  .app-shell{max-width:100%;padding:0;box-shadow:none}
   .panel[hidden]{display:none!important}
-  .card,.kpi{box-shadow:none;break-inside:avoid;border-color:#ccc}
-  .table-wrap{overflow:visible;border:none}
-  table{min-width:0}
+  .card,.item-card,.check-card{box-shadow:none;break-inside:avoid;border-color:#ccc}
 }
 </style>
 </head>
 <body>
-<div id="app">
-<header class="topbar">
-  <div class="top-inner">
-    <div><div class="brand">T.U.C.U.V.O.R.I.</div><h1>Painel Administrativo</h1><p>Gestão de cadastros, inscrições e edições da Roda de Cura.</p></div>
-    <div class="top-actions"><span class="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">Conectando ao Firebase</span></span></div>
-  </div>
-</header>
-<main class="shell">
-  <div class="toolbar">
-    <div class="event-select"><label for="eventSelect">EDIÇÃO EM FOCO</label><select id="eventSelect"><option value="">Selecione uma edição</option></select></div>
-    <div class="toolbar-line no-print"><button class="btn gold" id="newEventBtn">＋ Nova edição</button><button class="btn light" id="refreshBtn">↻ Atualizar</button></div>
-  </div>
-  <nav class="tabs no-print" aria-label="Seções do painel">
-    <button class="tab active" data-tab="overview">Visão geral</button>
-    <button class="tab" data-tab="registrations">Inscrições <span class="count" id="registrationTabCount">0</span></button>
-    <button class="tab" data-tab="people">Cadastros <span class="count" id="peopleTabCount">0</span></button>
-    <button class="tab" data-tab="checklist">Checklist <span class="count" id="checklistTabCount">0</span></button>
-    <button class="tab" data-tab="events">Edições</button>
-    <button class="tab" data-tab="settings">Configurações</button>
-  </nav>
-
-  <section class="panel" id="panel-overview">
-    <div class="grid kpis">
-      <div class="kpi"><span>Inscrições ativas nesta edição</span><strong id="kpiRegistrations">0</strong><small>Participações confirmadas</small></div>
-      <div class="kpi"><span>Vagas disponíveis</span><strong id="kpiAvailable">—</strong><small id="kpiCapacity">Selecione uma edição</small></div>
-      <div class="kpi"><span>Cadastros na base</span><strong id="kpiPeople">0</strong><small>Perfis de participantes</small></div>
-      <div class="kpi"><span>Ocupação</span><strong id="kpiOccupancy">—</strong><small>Da capacidade configurada</small></div>
-    </div>
-    <section class="card">
-      <div class="card-head"><div><h2>Resumo da edição</h2><p class="sub" id="overviewSubtitle">Selecione uma edição para visualizar os indicadores.</p></div><span class="badge" id="eventStatusBadge">Sem edição</span></div>
-      <div id="overviewSummary" class="empty">Nenhuma edição selecionada.</div>
-    </section>
-    <section class="card">
-      <div class="card-head"><div><h2>Inscrições recentes</h2><p class="sub">Últimas participações registradas na edição selecionada.</p></div><button class="btn light small" data-goto="registrations">Ver todas</button></div>
-      <div id="recentRegistrations" class="empty">Nenhuma inscrição disponível.</div>
-    </section>
-  </section>
-
-  <section class="panel" id="panel-registrations" hidden>
-    <section class="card">
-      <div class="card-head"><div><h2>Inscrições da edição</h2><p class="sub">Cada registro representa a participação de uma pessoa em uma edição específica.</p></div><div class="toolbar-line"><button class="btn light small" id="exportRegistrationsBtn">Exportar CSV</button><button class="btn light small" id="printRegistrationsBtn">Imprimir</button></div></div>
-      <div class="toolbar-line no-print" style="margin-bottom:13px"><input id="registrationSearch" placeholder="Buscar por nome ou protocolo..." aria-label="Buscar inscrições"><select id="registrationStatus"><option value="all">Todos os status</option><option value="active">Ativas</option><option value="cancelled">Canceladas</option></select></div>
-      <div id="registrationsTable" class="empty">Selecione uma edição.</div>
-    </section>
-  </section>
-
-  <section class="panel" id="panel-people" hidden>
-    <section class="card">
-      <div class="card-head"><div><h2>Base de cadastros</h2><p class="sub">Perfis pessoais usados para localizar participantes pelo CPF na inscrição.</p></div><button class="btn light small" id="exportPeopleBtn">Exportar CSV</button></div>
-      <div class="notice">Dados pessoais e informações sobre alergias, acessibilidade e intenção espiritual são confidenciais. Consulte-os somente quando necessário para a organização do encontro.</div>
-      <div class="toolbar-line no-print" style="margin-bottom:13px"><input id="peopleSearch" placeholder="Buscar por nome, apelido, telefone ou e-mail..." aria-label="Buscar cadastros"><select id="peopleSort"><option value="recent">Mais recentes</option><option value="name">Nome A–Z</option></select></div>
-      <div id="peopleTable" class="empty">Carregando cadastros...</div>
-    </section>
-  </section>
-
-  <section class="panel" id="panel-checklist" hidden>
-    <section class="card">
-      <div class="card-head">
-        <div><h2>Checklist de presença</h2><p class="sub">Marque quem realmente compareceu no dia do encontro. A presença fica salva na edição selecionada.</p></div>
-        <div class="toolbar-line"><button class="btn light small" id="exportChecklistBtn">Exportar chamada</button><button class="btn light small" id="printChecklistBtn">Imprimir</button></div>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="top-row">
+      <div>
+        <div class="brand">T.U.C.U.V.O.R.I.</div>
+        <h1>Roda de Cura</h1>
       </div>
-      <div class="summary-row" style="margin-bottom:13px"><span id="checklistSummary">Selecione uma edição.</span><span id="checklistProgress"></span></div>
-      <div class="progress"><i id="checklistProgressBar" style="width:0%"></i></div>
-      <div class="toolbar-line no-print" style="margin:14px 0"><input id="checklistSearch" placeholder="Buscar participante..." aria-label="Buscar participante na chamada"><select id="checklistFilter"><option value="all">Todos</option><option value="present">Presentes</option><option value="absent">Ainda não marcado</option></select></div>
-      <div id="checklistTable" class="empty">Selecione uma edição.</div>
-    </section>
-  </section>
+      <span class="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">Conectando...</span></span>
+    </div>
+  </header>
 
-  <section class="panel" id="panel-events" hidden>
-    <section class="card">
-      <div class="card-head"><div><h2>Edições cadastradas</h2><p class="sub">Crie, publique, encerre e consulte as edições da Roda de Cura.</p></div><button class="btn" id="newEventBtn2">＋ Nova edição</button></div>
-      <div id="eventsList" class="event-list"><div class="empty">Carregando edições...</div></div>
-    </section>
-  </section>
+  <div class="focus-bar no-print">
+    <div>
+      <label class="focus-label" for="eventSelect">Edição em foco</label>
+      <select id="eventSelect"><option value="">Selecione uma edição</option></select>
+    </div>
+    <div class="focus-actions">
+      <button class="btn gold small" id="newEventBtn">＋ Nova edição</button>
+      <button class="btn light small" id="refreshBtn">↻ Atualizar</button>
+    </div>
+  </div>
 
-  <section class="panel" id="panel-settings" hidden>
-    <section class="card">
-      <div class="card-head"><div><h2>Configurações da edição</h2><p class="sub">As alterações são publicadas na página de cadastro e inscrição.</p></div></div>
-      <div id="settingsAlert" class="alert" hidden></div>
-      <form id="eventForm">
-        <div class="form-grid">
+  <main class="content">
+    <!-- VISÃO GERAL -->
+    <section class="panel" id="panel-overview">
+      <div class="kpis">
+        <div class="kpi"><span>Inscrições ativas</span><strong id="kpiRegistrations">0</strong><small>Confirmadas</small></div>
+        <div class="kpi"><span>Vagas livres</span><strong id="kpiAvailable">—</strong><small id="kpiCapacity">Sem edição</small></div>
+        <div class="kpi"><span>Base de cadastros</span><strong id="kpiPeople">0</strong><small>Perfis salvos</small></div>
+        <div class="kpi"><span>Ocupação</span><strong id="kpiOccupancy">—</strong><small>Da capacidade</small></div>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Resumo da edição</h2>
+            <p class="sub" id="overviewSubtitle">Selecione uma edição acima.</p>
+          </div>
+          <span class="badge" id="eventStatusBadge">Sem edição</span>
+        </div>
+        <div id="overviewSummary" class="empty">Nenhuma edição selecionada.</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Inscrições recentes</h2>
+            <p class="sub">Últimas participações registradas.</p>
+          </div>
+          <button class="btn light small auto" data-goto="registrations">Ver todas</button>
+        </div>
+        <div id="recentRegistrations" class="empty">Nenhuma inscrição disponível.</div>
+      </section>
+    </section>
+
+    <!-- INSCRIÇÕES -->
+    <section class="panel" id="panel-registrations" hidden>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Inscrições</h2>
+            <p class="sub">Participações na edição selecionada.</p>
+          </div>
+        </div>
+        <div class="btn-row no-print">
+          <button class="btn light small" id="exportRegistrationsBtn">Exportar CSV</button>
+          <button class="btn light small" id="printRegistrationsBtn">Imprimir</button>
+        </div>
+        <div class="filter-stack no-print">
+          <input id="registrationSearch" placeholder="Buscar por nome ou protocolo..." aria-label="Buscar inscrições">
+          <select id="registrationStatus">
+            <option value="all">Todos os status</option>
+            <option value="active">Ativas</option>
+            <option value="cancelled">Canceladas</option>
+          </select>
+        </div>
+        <div id="registrationsTable" class="empty">Selecione uma edição.</div>
+      </section>
+    </section>
+
+    <!-- CADASTROS -->
+    <section class="panel" id="panel-people" hidden>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Cadastros</h2>
+            <p class="sub">Base de perfis dos participantes.</p>
+          </div>
+          <button class="btn light small auto no-print" id="exportPeopleBtn">CSV</button>
+        </div>
+        <div class="notice">Dados pessoais e informações de alergias/acessibilidade são confidenciais.</div>
+        <div class="filter-stack no-print">
+          <input id="peopleSearch" placeholder="Buscar nome, apelido, telefone..." aria-label="Buscar cadastros">
+          <select id="peopleSort">
+            <option value="recent">Mais recentes</option>
+            <option value="name">Nome A–Z</option>
+          </select>
+        </div>
+        <div id="peopleTable" class="empty">Carregando cadastros...</div>
+      </section>
+    </section>
+
+    <!-- CHECKLIST DE PRESENÇA -->
+    <section class="panel" id="panel-checklist" hidden>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Chamada</h2>
+            <p class="sub">Toque no participante para marcar presença.</p>
+          </div>
+        </div>
+        <div class="btn-row no-print">
+          <button class="btn light small" id="exportChecklistBtn">Exportar CSV</button>
+          <button class="btn light small" id="printChecklistBtn">Imprimir</button>
+        </div>
+        <div class="summary-split">
+          <span id="checklistSummary">Selecione uma edição.</span>
+          <span id="checklistProgress"></span>
+        </div>
+        <div class="progress"><i id="checklistProgressBar" style="width:0%"></i></div>
+        <div class="filter-stack no-print" style="margin-top:14px">
+          <input id="checklistSearch" placeholder="Buscar participante..." aria-label="Buscar na chamada">
+          <select id="checklistFilter">
+            <option value="all">Todos</option>
+            <option value="present">Presentes</option>
+            <option value="absent">Ainda não marcado</option>
+          </select>
+        </div>
+        <div id="checklistTable" class="empty">Selecione uma edição.</div>
+      </section>
+    </section>
+
+    <!-- EDIÇÕES -->
+    <section class="panel" id="panel-events" hidden>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Edições</h2>
+            <p class="sub">Gerencie as edições da Roda de Cura.</p>
+          </div>
+        </div>
+        <button class="btn no-print" id="newEventBtn2" style="margin-bottom:14px">＋ Criar nova edição</button>
+        <div id="eventsList" class="list-stack"><div class="empty">Carregando edições...</div></div>
+      </section>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section class="panel" id="panel-settings" hidden>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Configurações</h2>
+            <p class="sub">Os dados salvos atualizam a página pública.</p>
+          </div>
+        </div>
+        <div id="settingsAlert" class="alert" hidden></div>
+        <form id="eventForm" class="form-stack">
           <div class="field"><label for="eventEdition">Identificação / edição</label><input id="eventEdition" placeholder="Ex.: 13ª Roda de Cura" required></div>
           <div class="field"><label for="eventName">Nome do encontro</label><input id="eventName" value="Roda de Cura" required></div>
           <div class="field"><label for="eventDate">Data</label><input id="eventDate" type="date" required></div>
@@ -305,51 +450,78 @@ td .btn{margin:2px 2px 2px 0}
           <div class="field"><label for="eventAddress">Endereço</label><input id="eventAddress" placeholder="Endereço completo"></div>
           <div class="field"><label for="eventCapacity">Vagas totais</label><input id="eventCapacity" type="number" min="0" step="1" value="50" required></div>
           <div class="field"><label for="eventStatus">Status das inscrições</label><select id="eventStatus"><option value="draft">Rascunho (não publicar)</option><option value="open">Abertas</option><option value="closed">Encerradas</option></select></div>
-          <div class="field full"><label style="display:flex;align-items:flex-start;gap:10px"><input id="enrollmentTabEnabled" type="checkbox" style="width:18px;min-height:18px;margin:2px 0 0;flex-shrink:0"> <span>Liberar a aba “Inscrição” na página pública</span></label><p class="sub">Quando desmarcada, visitantes verão apenas a aba Cadastro. Marque para disponibilizar a etapa de inscrição; o status “Abertas” e as vagas continuam sendo respeitados.</p></div>
-          <div class="field full"><label for="eventDescription">Descrição do encontro</label><textarea id="eventDescription" placeholder="Informações que aparecerão na página pública."></textarea></div>
-          <div class="field full"><label for="eventInstructions">Orientações aos participantes</label><textarea id="eventInstructions" placeholder="Preceitos, recomendações, o que levar e outras orientações."></textarea></div>
-        </div>
-        <div class="form-actions"><button class="btn" type="submit" id="saveEventBtn">Salvar edição</button><button class="btn light" type="button" id="clearEventBtn">Limpar formulário</button></div>
-      </form>
+          <label class="field-check">
+            <input id="enrollmentTabEnabled" type="checkbox">
+            <div>
+              <span>Liberar aba “Inscrição” na página pública</span>
+              <p class="sub" style="margin-top:4px">Desmarcada: visitantes veem só o Cadastro. Marcada: libera inscrição respeitando vagas e status.</p>
+            </div>
+          </label>
+          <div class="field"><label for="eventDescription">Descrição do encontro</label><textarea id="eventDescription" placeholder="Informações da página pública."></textarea></div>
+          <div class="field"><label for="eventInstructions">Orientações aos participantes</label><textarea id="eventInstructions" placeholder="Preceitos, o que levar e orientações."></textarea></div>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="saveEventBtn">Salvar edição</button>
+            <button class="btn light" type="button" id="clearEventBtn">Limpar formulário</button>
+          </div>
+        </form>
+      </section>
     </section>
-  </section>
-  <footer class="footer">T.U.C.U.V.O.R.I. · Painel de uso interno · Proteja os dados dos participantes.</footer>
-</main>
+
+    <footer class="footer">T.U.C.U.V.O.R.I. · Painel interno mobile</footer>
+  </main>
+
+  <!-- Barra de navegação fixa inferior (App) -->
+  <nav class="bottom-nav no-print" aria-label="Menu principal">
+    <button class="nav-btn active" data-tab="overview"><span class="ico">🏠</span>Início</button>
+    <button class="nav-btn" data-tab="registrations"><span class="ico">📋</span>Inscrições<span class="nav-badge" id="registrationTabCount">0</span></button>
+    <button class="nav-btn" data-tab="people"><span class="ico">👥</span>Cadastros<span class="nav-badge" id="peopleTabCount">0</span></button>
+    <button class="nav-btn" data-tab="checklist"><span class="ico">✅</span>Chamada<span class="nav-badge" id="checklistTabCount">0</span></button>
+    <button class="nav-btn" data-tab="events"><span class="ico">📅</span>Edições</button>
+    <button class="nav-btn" data-tab="settings"><span class="ico">⚙️</span>Config.</button>
+  </nav>
 </div>
 
+<!-- Modal Detalhes (Bottom Sheet) -->
 <div class="modal-backdrop" id="personModal">
- <div class="modal">
-  <div class="modal-head"><h2>Detalhes do cadastro</h2><button class="icon-btn" data-close="personModal" aria-label="Fechar">×</button></div>
-  <div id="personDetails"></div>
-  <div class="form-actions"><button class="btn light" data-close="personModal">Fechar</button></div>
- </div>
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="modal-head"><h2>Detalhes do cadastro</h2><button class="icon-btn" data-close="personModal" aria-label="Fechar">×</button></div>
+    <div id="personDetails"></div>
+    <div class="form-actions"><button class="btn light" data-close="personModal">Fechar</button></div>
+  </div>
 </div>
+
+<!-- Modal Editar (Bottom Sheet) -->
 <div class="modal-backdrop" id="editPersonModal">
- <div class="modal">
-  <div class="modal-head"><h2>Editar cadastro</h2><button class="icon-btn" data-close="editPersonModal" aria-label="Fechar">×</button></div>
-  <form id="editPersonForm"><input type="hidden" id="editPersonId">
-   <div class="form-grid">
-    <div class="field full"><label for="editName">Nome completo</label><input id="editName" required></div>
-    <div class="field"><label for="editPreferredName">Como prefere ser chamado(a)</label><input id="editPreferredName"></div>
-    <div class="field"><label for="editBirthDate">Data de nascimento</label><input id="editBirthDate" type="date"></div>
-    <div class="field"><label for="editPhone">WhatsApp</label><input id="editPhone"></div>
-    <div class="field"><label for="editEmail">E-mail</label><input id="editEmail" type="email"></div>
-    <div class="field"><label for="editEmergencyName">Contato de emergência</label><input id="editEmergencyName"></div>
-    <div class="field"><label for="editEmergencyPhone">Telefone de emergência</label><input id="editEmergencyPhone"></div>
-    <div class="field full"><label for="editIntent">Intenção / pedido</label><textarea id="editIntent"></textarea></div>
-    <div class="field full"><label for="editRestrictions">Restrições / acessibilidade</label><textarea id="editRestrictions"></textarea></div>
-    <div class="field"><label for="editAllergies">Possui alergias?</label><select id="editAllergies"><option>Não</option><option>Sim</option></select></div>
-    <div class="field"><label for="editAllergyDetails">Quais alergias?</label><input id="editAllergyDetails"></div>
-   </div>
-   <div class="form-actions"><button class="btn" type="submit">Salvar alterações</button><button class="btn light" type="button" data-close="editPersonModal">Cancelar</button></div>
-  </form>
- </div>
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="modal-head"><h2>Editar cadastro</h2><button class="icon-btn" data-close="editPersonModal" aria-label="Fechar">×</button></div>
+    <form id="editPersonForm" class="form-stack">
+      <input type="hidden" id="editPersonId">
+      <div class="field"><label for="editName">Nome completo</label><input id="editName" required></div>
+      <div class="field"><label for="editPreferredName">Como prefere ser chamado(a)</label><input id="editPreferredName"></div>
+      <div class="field"><label for="editBirthDate">Data de nascimento</label><input id="editBirthDate" type="date"></div>
+      <div class="field"><label for="editPhone">WhatsApp</label><input id="editPhone"></div>
+      <div class="field"><label for="editEmail">E-mail</label><input id="editEmail" type="email"></div>
+      <div class="field"><label for="editEmergencyName">Contato de emergência</label><input id="editEmergencyName"></div>
+      <div class="field"><label for="editEmergencyPhone">Telefone de emergência</label><input id="editEmergencyPhone"></div>
+      <div class="field"><label for="editIntent">Intenção / pedido</label><textarea id="editIntent"></textarea></div>
+      <div class="field"><label for="editRestrictions">Restrições / acessibilidade</label><textarea id="editRestrictions"></textarea></div>
+      <div class="field"><label for="editAllergies">Possui alergias?</label><select id="editAllergies"><option>Não</option><option>Sim</option></select></div>
+      <div class="field"><label for="editAllergyDetails">Quais alergias?</label><input id="editAllergyDetails"></div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Salvar alterações</button>
+        <button class="btn light" type="button" data-close="editPersonModal">Cancelar</button>
+      </div>
+    </form>
+  </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getDatabase,ref,onValue,get,set,update,push,remove,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import {getDatabase,ref,onValue,update,push,remove,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyDNCSNXQ9miRju0HCdZTdBlrxF23VMCaDg",
@@ -362,128 +534,361 @@ const firebaseConfig={
 };
 const appFirebase=initializeApp(firebaseConfig),db=getDatabase(appFirebase);
 const ROOT="rodaCura", $=id=>document.getElementById(id);
-let currentUser=null,events={},publicEvents={},profiles={},registrations={},activeId="",unsubs=[],editingEventId="";
+let events={},publicEvents={},profiles={},registrations={},activeId="",unsubs=[],editingEventId="";
+
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const digits=v=>String(v??"").replace(/\D/g,"");
 const dateBR=v=>{if(!v)return "—";const d=new Date(v+"T12:00:00");return isNaN(d)?"—":d.toLocaleDateString("pt-BR")};
-const dateTime=v=>v?new Date(v).toLocaleString("pt-BR"):"—";
+const dateTime=v=>v?new Date(v).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"—";
 const capacity=e=>Math.max(0,Number(e?.capacity??e?.totalSlots??(Number(e?.initialSlots||0)+Number(e?.extraSlots||0))??50)||0);
 const activeRegs=source=>Object.entries(source||{}).filter(([,r])=>r&&r.status!=="cancelled");
 const activeCount=source=>activeRegs(source).length;
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3500)}
+
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>$("toast").classList.remove("show"),3200)}
 function alertBox(id,msg,type="error"){const el=$(id);el.textContent=msg;el.className="alert "+type;el.hidden=false}
-function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="panel-"+name);if(name==="people")renderPeople();if(name==="registrations")renderRegistrations();if(name==="checklist")renderChecklist()}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+
+function switchTab(name){
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="panel-"+name);
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="people")renderPeople();
+  if(name==="registrations")renderRegistrations();
+  if(name==="checklist")renderChecklist();
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.goto)));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).classList.remove("show")));
-function firebaseError(e){const code=e?.code||"";if(code.includes("user-not-found")||code.includes("wrong-password")||code.includes("invalid-credential"))return "E-mail ou senha inválidos.";if(code.includes("permission-denied"))return "Acesso negado. Verifique as permissões do Firebase.";return e?.message||"Ocorreu um erro ao acessar o Firebase."}
-document.addEventListener("DOMContentLoaded",()=>{startListeners()});
+document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+
+function firebaseError(e){
+  const code=e?.code||"";
+  if(code.includes("permission-denied"))return "Acesso negado. Verifique as permissões do Firebase.";
+  return e?.message||"Erro ao acessar o Firebase.";
+}
+
+document.addEventListener("DOMContentLoaded",()=>startListeners());
 function stopListeners(){unsubs.forEach(fn=>fn&&fn());unsubs=[];events={};profiles={};registrations={};}
 function startListeners(){
- stopListeners();
- unsubs.push(onValue(ref(db,`${ROOT}/events`),s=>{events=s.val()||{};if(!activeId||!events[activeId])activeId=Object.keys(events).sort((a,b)=>(events[b]?.createdAt||0)-(events[a]?.createdAt||0))[0]||"";renderAll()},err=>connectionError(err)));
- unsubs.push(onValue(ref(db,`${ROOT}/publicEvents`),s=>{publicEvents=s.val()||{};renderAll()},err=>connectionError(err)));
- unsubs.push(onValue(ref(db,`${ROOT}/participants`),s=>{profiles=s.val()||{};renderAll()},err=>connectionError(err)));
- unsubs.push(onValue(ref(db,`${ROOT}/registrations`),s=>{registrations=s.val()||{};renderAll()},err=>connectionError(err)));
- unsubs.push(onValue(ref(db,".info/connected"),s=>{const online=!!s.val();$("connectionDot").className="dot "+(online?"online":"error");$("connectionText").textContent=online?"Conectado ao Firebase":"Sem conexão com o Firebase"}));
+  stopListeners();
+  unsubs.push(onValue(ref(db,`${ROOT}/events`),s=>{events=s.val()||{};if(!activeId||!events[activeId])activeId=Object.keys(events).sort((a,b)=>(events[b]?.createdAt||0)-(events[a]?.createdAt||0))[0]||"";renderAll()},err=>connectionError(err)));
+  unsubs.push(onValue(ref(db,`${ROOT}/publicEvents`),s=>{publicEvents=s.val()||{};renderAll()},err=>connectionError(err)));
+  unsubs.push(onValue(ref(db,`${ROOT}/participants`),s=>{profiles=s.val()||{};renderAll()},err=>connectionError(err)));
+  unsubs.push(onValue(ref(db,`${ROOT}/registrations`),s=>{registrations=s.val()||{};renderAll()},err=>connectionError(err)));
+  unsubs.push(onValue(ref(db,".info/connected"),s=>{
+    const online=!!s.val();
+    $("connectionDot").className="dot "+(online?"online":"error");
+    $("connectionText").textContent=online?"Online":"Offline";
+  }));
 }
-function connectionError(err){$("connectionDot").className="dot error";$("connectionText").textContent="Erro de permissão";console.error(err);toast("Falha ao carregar dados. Verifique as regras do Realtime Database.")}
-$("refreshBtn").onclick=()=>{renderAll();toast("Painel atualizado com os dados recebidos do Firebase.")};
+function connectionError(err){$("connectionDot").className="dot error";$("connectionText").textContent="Erro";console.error(err);toast("Falha ao carregar dados do Firebase.")}
+
+$("refreshBtn").onclick=()=>{renderAll();toast("Dados atualizados.")};
 $("eventSelect").onchange=()=>{activeId=$("eventSelect").value;renderAll()};
+
 function eventRecord(id){return events[id]||publicEvents[id]||{}}
 function registrationsForEvent(id){return Object.entries(registrations).filter(([,r])=>r?.eventId===id)}
 function countForEvent(id){const central=registrationsForEvent(id);if(central.length)return activeCount(Object.fromEntries(central));return activeCount(eventRecord(id).participants)}
-function renderAll(){renderEventSelector();renderOverview();renderRegistrations();renderPeople();renderChecklist();renderEventsList();renderSettingsFromActive();$("peopleTabCount").textContent=Object.keys(profiles).length;$("registrationTabCount").textContent=registrationsForEvent(activeId).filter(([,r])=>r.status!=="cancelled").length;$("checklistTabCount").textContent=registrationsForEvent(activeId).filter(([,r])=>r.status!=="cancelled").length}
-function renderEventSelector(){const sorted=Object.entries(events).sort((a,b)=>(b[1]?.createdAt||0)-(a[1]?.createdAt||0));$("eventSelect").innerHTML='<option value="">Selecione uma edição</option>'+sorted.map(([id,e])=>`<option value="${esc(id)}">${esc((e.edition?e.edition+" · ":"")+(e.name||"Roda de Cura"))} — ${dateBR(e.date)}</option>`).join("");$("eventSelect").value=activeId}
-function renderOverview(){
- const e=eventRecord(activeId),exists=!!activeId&&!!(events[activeId]||publicEvents[activeId]),cap=capacity(e),count=exists?countForEvent(activeId):0,left=Math.max(0,cap-count),pct=cap?Math.min(100,count/cap*100):0;
- $("kpiRegistrations").textContent=count;$("kpiAvailable").textContent=exists?left:"—";$("kpiCapacity").textContent=exists?`${cap} vagas configuradas`:"Selecione uma edição";$("kpiPeople").textContent=Object.keys(profiles).length;$("kpiOccupancy").textContent=exists?`${pct.toFixed(0)}%`:"—";
- const status=e.status==="open"?"Inscrições abertas":e.status==="closed"?"Encerradas":e.status==="draft"?"Rascunho":"Não publicado";$("eventStatusBadge").textContent=exists?status:"Sem edição";$("eventStatusBadge").className="badge "+(e.status==="open"?"open":e.status==="closed"?"closed":"pending");
- $("overviewSubtitle").textContent=exists?`${e.edition||"Edição"} · ${e.name||"Roda de Cura"}`:"Selecione uma edição para visualizar os indicadores.";
- $("overviewSummary").innerHTML=exists?`<div class="summary-row"><span><b>Data:</b> ${dateBR(e.date)} · ${esc(e.time||"Horário não informado")}</span><span><b>Local:</b> ${esc(e.place||"Não informado")}</span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="summary-row"><span>${count} inscrição(ões) ativa(s)</span><span>${left} vaga(s) disponível(is) de ${cap}</span></div><p class="sub" style="margin-top:14px">${esc(e.description||"Sem descrição cadastrada.")}</p>`:'<div class="empty">Nenhuma edição selecionada.</div>';
- const recent=registrationsForEvent(activeId).filter(([,r])=>r.status!=="cancelled").sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).slice(0,5);
- $("recentRegistrations").innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Participante</th><th>Protocolo</th><th>Data</th><th>Status</th></tr></thead><tbody>${recent.map(([id,r])=>`<tr><td class="person-name">${esc(r.name||"—")}</td><td>${esc(r.protocol||id)}</td><td>${dateTime(r.createdAt)}</td><td><span class="badge open">Ativa</span></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Nenhuma inscrição ativa nesta edição.</div>';
-}
-function renderRegistrations(){
- const rows=registrationsForEvent(activeId).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)),q=$("registrationSearch").value.trim().toLowerCase(),status=$("registrationStatus").value;
- const filtered=rows.filter(([id,r])=>(status==="all"||r.status===status)&&(!q||`${r.name} ${r.protocol} ${id}`.toLowerCase().includes(q)));
- $("registrationsTable").innerHTML=filtered.length?`<div class="table-wrap"><table><thead><tr><th>Participante</th><th>Nascimento</th><th>Telefone</th><th>Protocolo</th><th>Data da inscrição</th><th>Status</th><th class="no-print">Ações</th></tr></thead><tbody>${filtered.map(([id,r])=>`<tr><td><div class="person-name">${esc(r.name||"—")}</div><small class="muted">${esc(r.preferredName||"")}</small></td><td>${dateBR(r.birthDate)}</td><td>${esc(r.phone||"—")}</td><td>${esc(r.protocol||id)}</td><td>${dateTime(r.createdAt)}</td><td><span class="badge ${r.status==="cancelled"?"cancelled":"open"}">${r.status==="cancelled"?"Cancelada":"Ativa"}</span></td><td class="no-print">${r.status==="cancelled"?`<button class="btn small light" data-reactivate="${esc(id)}">Reativar</button>`:`<button class="btn small danger" data-cancel="${esc(id)}">Cancelar</button>`} <button class="btn small ghost" data-delete-registration="${esc(id)}">Apagar</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Nenhuma inscrição encontrada para os filtros selecionados.</div>';
-}
-$("registrationSearch").oninput=renderRegistrations;$("registrationStatus").onchange=renderRegistrations;
-$("registrationsTable").addEventListener("click",async ev=>{
- const b=ev.target.closest("button");if(!b)return;
- const id=b.dataset.cancel||b.dataset.reactivate||b.dataset.deleteRegistration;if(!id)return;
- const r=registrations[id];if(!r)return;
- if(b.dataset.deleteRegistration){
-  if(!confirm(`Apagar definitivamente a inscrição de ${r.name||"participante"}? Essa ação não poderá ser desfeita.`))return;
-  try{
-   const patch={};patch[`${ROOT}/registrations/${id}`]=null;patch[`${ROOT}/events/${r.eventId}/participants/${id}`]=null;
-   await update(ref(db),patch);
-   if(r.status!=="cancelled")for(const path of [`${ROOT}/events/${r.eventId}/registeredCount`,`${ROOT}/publicEvents/${r.eventId}/registeredCount`])await runTransaction(ref(db,path),v=>Math.max(0,(Number(v)||0)-1));
-   toast("Inscrição apagada definitivamente.");
-  }catch(err){toast("Não foi possível apagar a inscrição: "+firebaseError(err))}
-  return;
- }
- const cancel=!!b.dataset.cancel;
- if(!confirm(cancel?`Cancelar a inscrição de ${r.name||"participante"}? A vaga será liberada.`:`Reativar a inscrição de ${r.name||"participante"}?`))return;
- try{const nextStatus=cancel?"cancelled":"active";const delta=cancel?-1:1;const patch={};patch[`${ROOT}/registrations/${id}/status`]=nextStatus;patch[`${ROOT}/events/${r.eventId}/participants/${id}/status`]=nextStatus;patch[`${ROOT}/events/${r.eventId}/participants/${id}/updatedAt`]=Date.now();await update(ref(db),patch);for(const path of [`${ROOT}/events/${r.eventId}/registeredCount`,`${ROOT}/publicEvents/${r.eventId}/registeredCount`])await runTransaction(ref(db,path),v=>Math.max(0,(Number(v)||0)+delta));toast(cancel?"Inscrição cancelada e vaga liberada.":"Inscrição reativada.");}catch(err){toast("Não foi possível alterar a inscrição: "+firebaseError(err))}
-});
-function renderPeople(){
- const q=$("peopleSearch").value.trim().toLowerCase(),sort=$("peopleSort").value;
- let rows=Object.entries(profiles).filter(([id,p])=>p&&(!q||[p.name,p.preferredName,p.phone,p.email].join(" ").toLowerCase().includes(q)));
- rows.sort((a,b)=>sort==="name"?String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR"):(b[1].createdAt||0)-(a[1].createdAt||0));
- $("peopleTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Participante</th><th>Nascimento</th><th>WhatsApp</th><th>E-mail</th><th>Cadastro</th><th>Ações</th></tr></thead><tbody>${rows.map(([id,p])=>`<tr><td><div class="person-name">${esc(p.name||"—")}</div><small class="muted">${esc(p.preferredName||"")}</small></td><td>${dateBR(p.birthDate)}</td><td>${esc(p.phone||"—")}</td><td>${esc(p.email||"—")}</td><td>${dateTime(p.createdAt)}</td><td><button class="btn small light" data-view-person="${esc(id)}">Ver dados</button> <button class="btn small gold" data-edit-person="${esc(id)}">Editar</button> <button class="btn small danger" data-delete-person="${esc(id)}">Apagar</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Nenhum cadastro encontrado.</div>';
-}
-$("peopleSearch").oninput=renderPeople;$("peopleSort").onchange=renderPeople;
-$("peopleTable").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;const id=b.dataset.viewPerson||b.dataset.editPerson||b.dataset.deletePerson,p=profiles[id];if(!p)return;
- if(b.dataset.deletePerson){if(!confirm(`Apagar definitivamente o cadastro de ${p.name||"participante"}? As inscrições já realizadas serão mantidas como histórico.`))return;try{await remove(ref(db,`${ROOT}/participants/${id}`));toast("Cadastro apagado. As inscrições foram preservadas.");}catch(err){toast("Não foi possível apagar o cadastro: "+firebaseError(err))}return}
- if(b.dataset.viewPerson){const fields=[["Nome completo",p.name],["Nome de preferência",p.preferredName],["Nascimento",dateBR(p.birthDate)],["WhatsApp",p.phone],["E-mail",p.email],["Contato de emergência",`${p.emergencyName||"—"} · ${p.emergencyPhone||"—"}`],["Já participou",p.participatedBefore],["Intenção / pedido",p.healingIntent],["Restrições / acessibilidade",p.restrictions],["Possui alergias",p.hasAllergies],["Detalhes das alergias",p.allergyDetails],["Como conheceu a casa",p.discoverySource],["Orientação de preceito",p.preceptAccepted?"Confirmada":"Não registrada"],["Aviso de privacidade",p.privacyNoticeAcknowledged?"Ciente":"Não registrado"],["Contato por WhatsApp",p.whatsappContactConsent?"Autorizado":"Não autorizado"],["Criado em",dateTime(p.createdAt)] ];$("personDetails").innerHTML=fields.map(([k,v])=>`<div style="padding:9px 0;border-bottom:1px solid #edf0ed"><small class="muted">${esc(k)}</small><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(v||"—")}</div></div>`).join("");$("personModal").classList.add("show")}else{ $("editPersonId").value=id;$("editName").value=p.name||"";$("editPreferredName").value=p.preferredName||"";$("editBirthDate").value=p.birthDate||"";$("editPhone").value=p.phone||"";$("editEmail").value=p.email||"";$("editEmergencyName").value=p.emergencyName||"";$("editEmergencyPhone").value=p.emergencyPhone||"";$("editIntent").value=p.healingIntent||"";$("editRestrictions").value=p.restrictions||"";$("editAllergies").value=p.hasAllergies||"Não";$("editAllergyDetails").value=p.allergyDetails||"";$("editPersonModal").classList.add("show")}});
-$("editPersonForm").onsubmit=async ev=>{ev.preventDefault();const id=$("editPersonId").value,p=profiles[id];if(!p)return;const updated={name:$("editName").value.trim(),preferredName:$("editPreferredName").value.trim(),birthDate:$("editBirthDate").value,phone:$("editPhone").value.trim(),email:$("editEmail").value.trim(),emergencyName:$("editEmergencyName").value.trim(),emergencyPhone:$("editEmergencyPhone").value.trim(),healingIntent:$("editIntent").value.trim(),restrictions:$("editRestrictions").value.trim(),hasAllergies:$("editAllergies").value,allergyDetails:$("editAllergies").value==="Sim"?$("editAllergyDetails").value.trim():"",updatedAt:Date.now()};try{await update(ref(db,`${ROOT}/participants/${id}`),updated);$("editPersonModal").classList.remove("show");toast("Cadastro atualizado.")}catch(err){toast("Falha ao atualizar cadastro: "+firebaseError(err))}};
 
+function renderAll(){
+  renderEventSelector();renderOverview();renderRegistrations();renderPeople();renderChecklist();renderEventsList();renderSettingsFromActive();
+  const activeEvCount=registrationsForEvent(activeId).filter(([,r])=>r.status!=="cancelled").length;
+  $("peopleTabCount").textContent=Object.keys(profiles).length;
+  $("registrationTabCount").textContent=activeEvCount;
+  $("checklistTabCount").textContent=activeEvCount;
+}
+
+function renderEventSelector(){
+  const sorted=Object.entries(events).sort((a,b)=>(b[1]?.createdAt||0)-(a[1]?.createdAt||0));
+  $("eventSelect").innerHTML='<option value="">Selecione uma edição</option>'+sorted.map(([id,e])=>`<option value="${esc(id)}">${esc((e.edition?e.edition+" · ":"")+(e.name||"Roda de Cura"))} — ${dateBR(e.date)}</option>`).join("");
+  $("eventSelect").value=activeId;
+}
+
+function renderOverview(){
+  const e=eventRecord(activeId),exists=!!activeId&&!!(events[activeId]||publicEvents[activeId]),cap=capacity(e),count=exists?countForEvent(activeId):0,left=Math.max(0,cap-count),pct=cap?Math.min(100,count/cap*100):0;
+  $("kpiRegistrations").textContent=count;
+  $("kpiAvailable").textContent=exists?left:"—";
+  $("kpiCapacity").textContent=exists?`${cap} vagas totais`:"Sem edição";
+  $("kpiPeople").textContent=Object.keys(profiles).length;
+  $("kpiOccupancy").textContent=exists?`${pct.toFixed(0)}%`:"—";
+  const status=e.status==="open"?"Abertas":e.status==="closed"?"Encerradas":e.status==="draft"?"Rascunho":"Não publicado";
+  $("eventStatusBadge").textContent=exists?status:"Sem edição";
+  $("eventStatusBadge").className="badge "+(e.status==="open"?"open":e.status==="closed"?"closed":"pending");
+  $("overviewSubtitle").textContent=exists?`${e.edition||"Edição"} · ${e.name||"Roda de Cura"}`:"Selecione uma edição acima.";
+  $("overviewSummary").innerHTML=exists?`
+    <div class="summary-meta">
+      <span><b>Data:</b> ${dateBR(e.date)} · ${esc(e.time||"Horário não informado")}</span>
+      <span><b>Local:</b> ${esc(e.place||"Não informado")}</span>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="summary-split"><span>${count} ativa(s)</span><span>${left} livre(s) de ${cap}</span></div>
+    <p class="sub" style="margin-top:12px">${esc(e.description||"Sem descrição cadastrada.")}</p>
+  `:'<div class="empty">Nenhuma edição selecionada.</div>';
+
+  const recent=registrationsForEvent(activeId).filter(([,r])=>r.status!=="cancelled").sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).slice(0,5);
+  $("recentRegistrations").innerHTML=recent.length?`<div class="list-stack">${recent.map(([id,r])=>`
+    <div class="item-card" style="padding:12px">
+      <div class="item-top" style="margin-bottom:0">
+        <div>
+          <div class="item-name" style="font-size:14.5px">${esc(r.name||"—")}</div>
+          <div class="item-sub">Protocolo: ${esc(r.protocol||id)} · ${dateTime(r.createdAt)}</div>
+        </div>
+        <span class="badge open">Ativa</span>
+      </div>
+    </div>`).join("")}</div>`:'<div class="empty">Nenhuma inscrição ativa nesta edição.</div>';
+}
+
+function renderRegistrations(){
+  const rows=registrationsForEvent(activeId).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const q=$("registrationSearch").value.trim().toLowerCase(),status=$("registrationStatus").value;
+  const filtered=rows.filter(([id,r])=>(status==="all"||r.status===status)&&(!q||`${r.name} ${r.protocol} ${id}`.toLowerCase().includes(q)));
+  $("registrationsTable").innerHTML=filtered.length?`<div class="list-stack">${filtered.map(([id,r])=>`
+    <div class="item-card">
+      <div class="item-top">
+        <div>
+          <div class="item-name">${esc(r.name||"—")}</div>
+          ${r.preferredName?`<div class="item-sub">Chamado(a) de: ${esc(r.preferredName)}</div>`:""}
+        </div>
+        <span class="badge ${r.status==="cancelled"?"cancelled":"open"}">${r.status==="cancelled"?"Cancelada":"Ativa"}</span>
+      </div>
+      <div class="item-grid">
+        <div class="meta-box"><small>WhatsApp</small><span>${esc(r.phone||"—")}</span></div>
+        <div class="meta-box"><small>Nascimento</small><span>${dateBR(r.birthDate)}</span></div>
+        <div class="meta-box"><small>Protocolo</small><span>${esc(r.protocol||id)}</span></div>
+        <div class="meta-box"><small>Data</small><span>${dateTime(r.createdAt)}</span></div>
+      </div>
+      <div class="item-actions no-print">
+        ${r.status==="cancelled"
+          ?`<button class="btn small light" data-reactivate="${esc(id)}">Reativar</button>`
+          :`<button class="btn small danger" data-cancel="${esc(id)}">Cancelar</button>`}
+        <button class="btn small ghost" data-delete-registration="${esc(id)}">Apagar</button>
+      </div>
+    </div>`).join("")}</div>`:'<div class="empty">Nenhuma inscrição encontrada.</div>';
+}
+$("registrationSearch").oninput=renderRegistrations;
+$("registrationStatus").onchange=renderRegistrations;
+$("registrationsTable").addEventListener("click",async ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  const id=b.dataset.cancel||b.dataset.reactivate||b.dataset.deleteRegistration;if(!id)return;
+  const r=registrations[id];if(!r)return;
+  if(b.dataset.deleteRegistration){
+    if(!confirm(`Apagar definitivamente a inscrição de ${r.name||"participante"}?`))return;
+    try{
+      const patch={};patch[`${ROOT}/registrations/${id}`]=null;patch[`${ROOT}/events/${r.eventId}/participants/${id}`]=null;
+      await update(ref(db),patch);
+      if(r.status!=="cancelled")for(const path of [`${ROOT}/events/${r.eventId}/registeredCount`,`${ROOT}/publicEvents/${r.eventId}/registeredCount`])await runTransaction(ref(db,path),v=>Math.max(0,(Number(v)||0)-1));
+      toast("Inscrição apagada.");
+    }catch(err){toast("Erro: "+firebaseError(err))}
+    return;
+  }
+  const cancel=!!b.dataset.cancel;
+  if(!confirm(cancel?`Cancelar a inscrição de ${r.name||"participante"}?`:`Reativar a inscrição de ${r.name||"participante"}?`))return;
+  try{
+    const nextStatus=cancel?"cancelled":"active",delta=cancel?-1:1,patch={};
+    patch[`${ROOT}/registrations/${id}/status`]=nextStatus;
+    patch[`${ROOT}/events/${r.eventId}/participants/${id}/status`]=nextStatus;
+    patch[`${ROOT}/events/${r.eventId}/participants/${id}/updatedAt`]=Date.now();
+    await update(ref(db),patch);
+    for(const path of [`${ROOT}/events/${r.eventId}/registeredCount`,`${ROOT}/publicEvents/${r.eventId}/registeredCount`])await runTransaction(ref(db,path),v=>Math.max(0,(Number(v)||0)+delta));
+    toast(cancel?"Inscrição cancelada.":"Inscrição reativada.");
+  }catch(err){toast("Erro: "+firebaseError(err))}
+});
+
+function renderPeople(){
+  const q=$("peopleSearch").value.trim().toLowerCase(),sort=$("peopleSort").value;
+  let rows=Object.entries(profiles).filter(([id,p])=>p&&(!q||[p.name,p.preferredName,p.phone,p.email].join(" ").toLowerCase().includes(q)));
+  rows.sort((a,b)=>sort==="name"?String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR"):(b[1].createdAt||0)-(a[1].createdAt||0));
+  $("peopleTable").innerHTML=rows.length?`<div class="list-stack">${rows.map(([id,p])=>`
+    <div class="item-card">
+      <div class="item-top" style="margin-bottom:6px">
+        <div>
+          <div class="item-name">${esc(p.name||"—")}</div>
+          ${p.preferredName?`<div class="item-sub">${esc(p.preferredName)}</div>`:""}
+        </div>
+      </div>
+      <div class="item-grid">
+        <div class="meta-box"><small>WhatsApp</small><span>${esc(p.phone||"—")}</span></div>
+        <div class="meta-box"><small>Nascimento</small><span>${dateBR(p.birthDate)}</span></div>
+        <div class="meta-box" style="grid-column:1/-1"><small>E-mail</small><span>${esc(p.email||"—")}</span></div>
+      </div>
+      <div class="btn-row-3 no-print">
+        <button class="btn small light" data-view-person="${esc(id)}">Ver</button>
+        <button class="btn small gold" data-edit-person="${esc(id)}">Editar</button>
+        <button class="btn small danger" data-delete-person="${esc(id)}">Apagar</button>
+      </div>
+    </div>`).join("")}</div>`:'<div class="empty">Nenhum cadastro encontrado.</div>';
+}
+$("peopleSearch").oninput=renderPeople;
+$("peopleSort").onchange=renderPeople;
+$("peopleTable").addEventListener("click",async ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  const id=b.dataset.viewPerson||b.dataset.editPerson||b.dataset.deletePerson,p=profiles[id];if(!p)return;
+  if(b.dataset.deletePerson){
+    if(!confirm(`Apagar o cadastro de ${p.name||"participante"}?`))return;
+    try{await remove(ref(db,`${ROOT}/participants/${id}`));toast("Cadastro apagado.");}
+    catch(err){toast("Erro: "+firebaseError(err))}
+    return;
+  }
+  if(b.dataset.viewPerson){
+    const fields=[
+      ["Nome completo",p.name],["Nome de preferência",p.preferredName],["Nascimento",dateBR(p.birthDate)],
+      ["WhatsApp",p.phone],["E-mail",p.email],
+      ["Contato de emergência",`${p.emergencyName||"—"} · ${p.emergencyPhone||"—"}`],
+      ["Já participou",p.participatedBefore],["Intenção / pedido",p.healingIntent],
+      ["Restrições / acessibilidade",p.restrictions],["Possui alergias",p.hasAllergies],
+      ["Detalhes das alergias",p.allergyDetails],["Como conheceu",p.discoverySource],
+      ["Preceito",p.preceptAccepted?"Confirmado":"Não registrado"],
+      ["Privacidade",p.privacyNoticeAcknowledged?"Ciente":"Não registrado"],
+      ["WhatsApp autorizado",p.whatsappContactConsent?"Sim":"Não"],
+      ["Criado em",dateTime(p.createdAt)]
+    ];
+    $("personDetails").innerHTML=fields.map(([k,v])=>`<div class="detail-row"><small>${esc(k)}</small><div>${esc(v||"—")}</div></div>`).join("");
+    $("personModal").classList.add("show");
+  }else{
+    $("editPersonId").value=id;$("editName").value=p.name||"";$("editPreferredName").value=p.preferredName||"";
+    $("editBirthDate").value=p.birthDate||"";$("editPhone").value=p.phone||"";$("editEmail").value=p.email||"";
+    $("editEmergencyName").value=p.emergencyName||"";$("editEmergencyPhone").value=p.emergencyPhone||"";
+    $("editIntent").value=p.healingIntent||"";$("editRestrictions").value=p.restrictions||"";
+    $("editAllergies").value=p.hasAllergies||"Não";$("editAllergyDetails").value=p.allergyDetails||"";
+    $("editPersonModal").classList.add("show");
+  }
+});
+
+$("editPersonForm").onsubmit=async ev=>{
+  ev.preventDefault();
+  const id=$("editPersonId").value,p=profiles[id];if(!p)return;
+  const updated={
+    name:$("editName").value.trim(),preferredName:$("editPreferredName").value.trim(),
+    birthDate:$("editBirthDate").value,phone:$("editPhone").value.trim(),email:$("editEmail").value.trim(),
+    emergencyName:$("editEmergencyName").value.trim(),emergencyPhone:$("editEmergencyPhone").value.trim(),
+    healingIntent:$("editIntent").value.trim(),restrictions:$("editRestrictions").value.trim(),
+    hasAllergies:$("editAllergies").value,allergyDetails:$("editAllergies").value==="Sim"?$("editAllergyDetails").value.trim():"",
+    updatedAt:Date.now()
+  };
+  try{await update(ref(db,`${ROOT}/participants/${id}`),updated);$("editPersonModal").classList.remove("show");toast("Cadastro atualizado.")}
+  catch(err){toast("Erro: "+firebaseError(err))}
+};
 
 function renderChecklist(){
- const rows=registrationsForEvent(activeId).filter(([,r])=>r&&r.status!=="cancelled").sort((a,b)=>String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR"));
- const present=rows.filter(([,r])=>r.attended===true).length,total=rows.length;
- $("checklistSummary").textContent=activeId?`${present} de ${total} participante(s) marcado(s) como presente(s).`:"Selecione uma edição.";
- $("checklistProgress").textContent=total?`${Math.round(present/total*100)}% de presença`:"";
- $("checklistProgressBar").style.width=total?`${present/total*100}%`:"0%";
- $("checklistTabCount").textContent=total;
- const q=$("checklistSearch").value.trim().toLowerCase(),filter=$("checklistFilter").value;
- const filtered=rows.filter(([id,r])=>(!q||`${r.name||""} ${r.protocol||""} ${id}`.toLowerCase().includes(q))&&(filter==="all"||(filter==="present"?r.attended===true:r.attended!==true)));
- $("checklistTable").innerHTML=filtered.length?`<div class="table-wrap"><table><thead><tr><th>Participante</th><th>Protocolo</th><th>Presença</th></tr></thead><tbody>${filtered.map(([id,r])=>`<tr><td><div class="person-name">${esc(r.name||"—")}</div><small class="muted">${esc(r.phone||"")}</small></td><td>${esc(r.protocol||id)}</td><td><label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;color:${r.attended===true?'#246344':'#718078'}"><input type="checkbox" data-attendance="${esc(id)}" ${r.attended===true?"checked":""} style="width:18px;height:18px;min-height:18px;accent-color:#245346"> ${r.attended===true?"Presente":"Marcar presença"}</label></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Nenhuma inscrição corresponde à busca. Somente inscrições ativas aparecem na chamada.</div>';
+  const rows=registrationsForEvent(activeId).filter(([,r])=>r&&r.status!=="cancelled").sort((a,b)=>String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR"));
+  const present=rows.filter(([,r])=>r.attended===true).length,total=rows.length;
+  $("checklistSummary").textContent=activeId?`${present} de ${total} presente(s)`:"Selecione uma edição.";
+  $("checklistProgress").textContent=total?`${Math.round(present/total*100)}%`:"";
+  $("checklistProgressBar").style.width=total?`${present/total*100}%`:"0%";
+  $("checklistTabCount").textContent=total;
+  const q=$("checklistSearch").value.trim().toLowerCase(),filter=$("checklistFilter").value;
+  const filtered=rows.filter(([id,r])=>(!q||`${r.name||""} ${r.protocol||""} ${id}`.toLowerCase().includes(q))&&(filter==="all"||(filter==="present"?r.attended===true:r.attended!==true)));
+  $("checklistTable").innerHTML=filtered.length?`<div class="list-stack">${filtered.map(([id,r])=>`
+    <label class="check-card ${r.attended===true?"is-present":""}">
+      <div class="check-info">
+        <strong>${esc(r.name||"—")}</strong>
+        <small>Prot.: ${esc(r.protocol||id)}${r.phone?" · "+esc(r.phone):""}</small>
+      </div>
+      <div class="check-toggle">
+        <span>${r.attended===true?"Presente":"Marcar"}</span>
+        <input type="checkbox" data-attendance="${esc(id)}" ${r.attended===true?"checked":""}>
+      </div>
+    </label>`).join("")}</div>`:'<div class="empty">Nenhum participante encontrado na chamada.</div>';
 }
-$("checklistSearch").oninput=renderChecklist;$("checklistFilter").onchange=renderChecklist;
+$("checklistSearch").oninput=renderChecklist;
+$("checklistFilter").onchange=renderChecklist;
 $("checklistTable").addEventListener("change",async ev=>{
- const input=ev.target.closest("[data-attendance]");if(!input)return;
- const id=input.dataset.attendance,r=registrations[id];if(!r)return;
- const attended=input.checked,patch={};
- patch[`${ROOT}/registrations/${id}/attended`]=attended;
- patch[`${ROOT}/registrations/${id}/attendanceUpdatedAt`]=Date.now();
- patch[`${ROOT}/events/${r.eventId}/participants/${id}/attended`]=attended;
- try{await update(ref(db),patch);toast(attended?"Presença registrada.":"Presença desmarcada.");}
- catch(err){input.checked=!attended;toast("Não foi possível salvar a presença: "+firebaseError(err))}
+  const input=ev.target.closest("[data-attendance]");if(!input)return;
+  const id=input.dataset.attendance,r=registrations[id];if(!r)return;
+  const attended=input.checked,patch={};
+  patch[`${ROOT}/registrations/${id}/attended`]=attended;
+  patch[`${ROOT}/registrations/${id}/attendanceUpdatedAt`]=Date.now();
+  patch[`${ROOT}/events/${r.eventId}/participants/${id}/attended`]=attended;
+  try{await update(ref(db),patch);toast(attended?"Presença registrada!":"Presença desmarcada.");}
+  catch(err){input.checked=!attended;toast("Erro ao salvar presença: "+firebaseError(err))}
 });
+
 $("exportChecklistBtn").onclick=()=>{
- const rows=registrationsForEvent(activeId).filter(([,r])=>r&&r.status!=="cancelled").sort((a,b)=>String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR")).map(([id,r])=>[r.name||"",r.protocol||id,r.attended===true?"Presente":"Não marcado"]);
- if(!rows.length)return toast("Não há inscrições ativas para a chamada.");
- exportCSV("checklist-presenca-roda-de-cura.csv",["Participante","Protocolo","Presença"],rows);
+  const rows=registrationsForEvent(activeId).filter(([,r])=>r&&r.status!=="cancelled").sort((a,b)=>String(a[1].name||"").localeCompare(String(b[1].name||""),"pt-BR")).map(([id,r])=>[r.name||"",r.protocol||id,r.attended===true?"Presente":"Não marcado"]);
+  if(!rows.length)return toast("Não há inscrições ativas.");
+  exportCSV("checklist-presenca-roda-de-cura.csv",["Participante","Protocolo","Presença"],rows);
 };
 $("printChecklistBtn").onclick=()=>window.print();
 
-function renderEventsList(){const rows=Object.entries(events).sort((a,b)=>(b[1]?.createdAt||0)-(a[1]?.createdAt||0));$("eventsList").innerHTML=rows.length?rows.map(([id,e])=>{const count=countForEvent(id),cap=capacity(e),status=e.status==="open"?"Abertas":e.status==="closed"?"Encerradas":"Rascunho";return `<div class="event-item ${id===activeId?"selected":""}"><div><strong>${esc(e.edition||"Edição")} · ${esc(e.name||"Roda de Cura")}</strong><small>${dateBR(e.date)} · ${esc(e.time||"Horário não informado")} · ${count}/${cap} inscrições</small><div style="margin-top:6px"><span class="badge ${e.status==="open"?"open":e.status==="closed"?"closed":"pending"}">${status}</span></div></div><div class="event-actions"><button class="btn small light" data-select-event="${esc(id)}">Abrir</button><button class="btn small gold" data-config-event="${esc(id)}">Configurar</button></div></div>`}).join(""):'<div class="empty">Nenhuma edição cadastrada. Crie a primeira edição para começar.</div>'}
-$("eventsList").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const id=b.dataset.selectEvent||b.dataset.configEvent;if(!id)return;activeId=id;renderAll();if(b.dataset.configEvent)switchTab("settings");else switchTab("overview")});
+function renderEventsList(){
+  const rows=Object.entries(events).sort((a,b)=>(b[1]?.createdAt||0)-(a[1]?.createdAt||0));
+  $("eventsList").innerHTML=rows.length?rows.map(([id,e])=>{
+    const count=countForEvent(id),cap=capacity(e),status=e.status==="open"?"Abertas":e.status==="closed"?"Encerradas":"Rascunho";
+    return `<div class="item-card ${id===activeId?"selected":""}">
+      <div class="item-top" style="margin-bottom:4px">
+        <div>
+          <div class="item-name">${esc(e.edition||"Edição")} · ${esc(e.name||"Roda de Cura")}</div>
+          <div class="item-sub">${dateBR(e.date)} · ${esc(e.time||"Horário não informado")} · ${count}/${cap} vagas</div>
+        </div>
+        <span class="badge ${e.status==="open"?"open":e.status==="closed"?"closed":"pending"}">${status}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn small light" data-select-event="${esc(id)}">Abrir</button>
+        <button class="btn small gold" data-config-event="${esc(id)}">Configurar</button>
+      </div>
+    </div>`;
+  }).join(""):'<div class="empty">Nenhuma edição cadastrada.</div>';
+}
+$("eventsList").addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  const id=b.dataset.selectEvent||b.dataset.configEvent;if(!id)return;
+  activeId=id;renderAll();
+  switchTab(b.dataset.configEvent?"settings":"overview");
+});
+
 function renderSettingsFromActive(){if(!activeId||!events[activeId])return;const e=events[activeId];if(editingEventId===activeId&&document.activeElement?.closest("#eventForm"))return;fillEventForm(e);editingEventId=activeId}
 function fillEventForm(e={}){$("eventEdition").value=e.edition||"";$("eventName").value=e.name||"Roda de Cura";$("eventDate").value=e.date||"";$("eventTime").value=e.time||"";$("eventPlace").value=e.place||"";$("eventAddress").value=e.address||"";$("eventCapacity").value=capacity(e)||50;$("eventStatus").value=e.status||"draft";$("enrollmentTabEnabled").checked=e.enrollmentTabEnabled===true;$("eventDescription").value=e.description||"";$("eventInstructions").value=e.instructions||""}
 function clearEventForm(){editingEventId="";fillEventForm({capacity:50,status:"draft",name:"Roda de Cura"});$("eventEdition").focus()}
 function newEvent(){activeId="";clearEventForm();renderAll();switchTab("settings")}
 $("newEventBtn").onclick=newEvent;$("newEventBtn2").onclick=newEvent;$("clearEventBtn").onclick=clearEventForm;
-$("eventForm").onsubmit=async ev=>{ev.preventDefault();const data={edition:$("eventEdition").value.trim(),name:$("eventName").value.trim(),date:$("eventDate").value,time:$("eventTime").value.trim(),place:$("eventPlace").value.trim(),address:$("eventAddress").value.trim(),capacity:Math.max(0,Number($("eventCapacity").value)||0),status:$("eventStatus").value,enrollmentTabEnabled:$("enrollmentTabEnabled").checked,description:$("eventDescription").value.trim(),instructions:$("eventInstructions").value.trim(),updatedAt:Date.now()};if(!data.edition||!data.name||!data.date)return alertBox("settingsAlert","Preencha identificação, nome e data da edição.");try{let id=activeId;if(!id||!events[id]){const newRef=push(ref(db,`${ROOT}/events`));id=newRef.key;data.createdAt=Date.now();data.registeredCount=0;data.participants={};}else{const old=events[id];data.createdAt=old.createdAt||Date.now();data.registeredCount=countForEvent(id);data.participants=old.participants||{};}const updates={};const {participants:internalParticipants,...publicData}=data;updates[`${ROOT}/events/${id}`]={...data};updates[`${ROOT}/publicEvents/${id}`]=publicData;await update(ref(db),updates);activeId=id;editingEventId=id;alertBox("settingsAlert","Edição salva. Os dados públicos foram atualizados.","ok");toast("Edição salva e publicada conforme o status selecionado.");renderAll()}catch(err){alertBox("settingsAlert","Não foi possível salvar: "+firebaseError(err));}};
-function exportCSV(filename,headers,rows){const data=[headers,...rows].map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");const blob=new Blob(["\ufeff"+data],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
-$("exportRegistrationsBtn").onclick=()=>{const rows=registrationsForEvent(activeId).map(([id,r])=>[r.name,dateBR(r.birthDate),r.phone,r.protocol||id,r.status==="cancelled"?"Cancelada":"Ativa",dateTime(r.createdAt),r.firstTime===true?"Sim":r.firstTime===false?"Não":"",r.reason||""]);if(!rows.length)return toast("Não há inscrições para exportar.");exportCSV("inscricoes-roda-de-cura.csv",["Nome","Nascimento","WhatsApp","Protocolo","Status","Data","Primeira vez","Motivo informado"],rows)};
-$("exportPeopleBtn").onclick=()=>{const rows=Object.values(profiles).map(p=>[p.name,p.preferredName,dateBR(p.birthDate),p.phone,p.email,p.emergencyName,p.emergencyPhone,p.participatedBefore,p.healingIntent,p.restrictions,p.hasAllergies,p.allergyDetails,p.discoverySource]);if(!rows.length)return toast("Não há cadastros para exportar.");exportCSV("cadastros-participantes.csv",["Nome","Nome de preferência","Nascimento","WhatsApp","E-mail","Contato emergência","Telefone emergência","Já participou","Intenção","Restrições","Alergias","Detalhes alergias","Como conheceu"],rows)};
+
+$("eventForm").onsubmit=async ev=>{
+  ev.preventDefault();
+  const data={
+    edition:$("eventEdition").value.trim(),name:$("eventName").value.trim(),
+    date:$("eventDate").value,time:$("eventTime").value.trim(),
+    place:$("eventPlace").value.trim(),address:$("eventAddress").value.trim(),
+    capacity:Math.max(0,Number($("eventCapacity").value)||0),
+    status:$("eventStatus").value,enrollmentTabEnabled:$("enrollmentTabEnabled").checked,
+    description:$("eventDescription").value.trim(),instructions:$("eventInstructions").value.trim(),
+    updatedAt:Date.now()
+  };
+  if(!data.edition||!data.name||!data.date)return alertBox("settingsAlert","Preencha identificação, nome e data.");
+  try{
+    let id=activeId;
+    if(!id||!events[id]){
+      const newRef=push(ref(db,`${ROOT}/events`));id=newRef.key;
+      data.createdAt=Date.now();data.registeredCount=0;data.participants={};
+    }else{
+      const old=events[id];data.createdAt=old.createdAt||Date.now();
+      data.registeredCount=countForEvent(id);data.participants=old.participants||{};
+    }
+    const updates={};const {participants:internalParticipants,...publicData}=data;
+    updates[`${ROOT}/events/${id}`]={...data};
+    updates[`${ROOT}/publicEvents/${id}`]=publicData;
+    await update(ref(db),updates);
+    activeId=id;editingEventId=id;
+    alertBox("settingsAlert","Edição salva com sucesso!","ok");
+    toast("Edição salva e publicada.");
+    renderAll();
+  }catch(err){alertBox("settingsAlert","Erro ao salvar: "+firebaseError(err));}
+};
+
+function exportCSV(filename,headers,rows){
+  const data=[headers,...rows].map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");
+  const blob=new Blob(["\ufeff"+data],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+$("exportRegistrationsBtn").onclick=()=>{
+  const rows=registrationsForEvent(activeId).map(([id,r])=>[r.name,dateBR(r.birthDate),r.phone,r.protocol||id,r.status==="cancelled"?"Cancelada":"Ativa",dateTime(r.createdAt),r.firstTime===true?"Sim":r.firstTime===false?"Não":"",r.reason||""]);
+  if(!rows.length)return toast("Não há inscrições para exportar.");
+  exportCSV("inscricoes-roda-de-cura.csv",["Nome","Nascimento","WhatsApp","Protocolo","Status","Data","Primeira vez","Motivo informado"],rows);
+};
+$("exportPeopleBtn").onclick=()=>{
+  const rows=Object.values(profiles).map(p=>[p.name,p.preferredName,dateBR(p.birthDate),p.phone,p.email,p.emergencyName,p.emergencyPhone,p.participatedBefore,p.healingIntent,p.restrictions,p.hasAllergies,p.allergyDetails,p.discoverySource]);
+  if(!rows.length)return toast("Não há cadastros para exportar.");
+  exportCSV("cadastros-participantes.csv",["Nome","Nome de preferência","Nascimento","WhatsApp","E-mail","Contato emergência","Telefone emergência","Já participou","Intenção","Restrições","Alergias","Detalhes alergias","Como conheceu"],rows);
+};
 $("printRegistrationsBtn").onclick=()=>window.print();
-function makeTabAware(){document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.goto)))}
-makeTabAware();
 </script>
 </body>
 </html>
